@@ -40,7 +40,7 @@ const SeccionProposito = ({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_CONFIG}
                     transition={{ duration: 0.55, ease: EASE_OUT }}
-                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[46px]`}
+                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] leading-[46px]! text-[46px]`}
                   >
                     {titulo_1}
                   </motion.span>
@@ -54,7 +54,7 @@ const SeccionProposito = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] text-[70px]!`}
+                  className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
                 >
                   {titulo_2}
                 </motion.span>
@@ -71,7 +71,7 @@ const SeccionProposito = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
-                className="font-bold! text-[90px]! leading-22!"
+                className="font-bold! text-[30px] leading-1.1 sm:text-[90px]! sm:leading-22!"
               >
                 {h3Texto}
               </motion.h3>

@@ -11,13 +11,13 @@ const SeccionEspacios = ({ contenido }) => {
       <div className="w-full sm:w-5xl mx-auto pb-20">
         <h2>
           <span
-            className={`${encabezado_h3} text-white bg-[#164190] text-[46px]`}
+            className={`${encabezado_h3} block text-white bg-[#164190] leading-[46px]! text-[46px]`}
           >
             Tres espacios
           </span>
           <br />
           <span
-            className={`${encabezado_h3} ml-20 text-white bg-[#164190] text-[70px]!`}
+            className={`${encabezado_h3} block ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
           >
             de impacto
           </span>

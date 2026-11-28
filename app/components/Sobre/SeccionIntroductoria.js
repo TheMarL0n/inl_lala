@@ -29,7 +29,7 @@ const SeccionIntroductoria = ({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.55, ease: EASE_OUT }}
-                    className={`inline-block ${encabezado_h3} text-white bg-[#0B75B9] text-[46px]`}
+                    className={`inline-block ${encabezado_h3} leading-[46px]! text-white bg-[#0B75B9] text-[46px]`}
                   >
                     {titulo_1}
                   </motion.span>
@@ -44,7 +44,7 @@ const SeccionIntroductoria = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h2} text-white text-[40px] sm:text-[150px]`}
+                  className={`inline-block ${encabezado_h2} text-white text-[90px] sm:text-[150px]`}
                 >
                   {titulo_2}
                 </motion.span>

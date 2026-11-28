@@ -79,9 +79,17 @@ const ContenidoDestacado = ({ contenido }) => {
               ""
             )}
             <div
-              className={`${contenido.tipo === "alternativo" ? "sm:max-w-full space-y-4!" : "sm:max-w-113"}`}
+              className={`${contenido.tipo === "alternativo" ? "sm:max-w-full" : "sm:max-w-113"}`}
             >
-              <ReactMarkdown>{restoMarkdown}</ReactMarkdown>
+              <ReactMarkdown
+                components={{
+                  p: ({ children }) => (
+                    <p className="my-2! last:mb-0 leading-relaxed">{children}</p>
+                  )
+                }}
+              >
+                {restoMarkdown}
+              </ReactMarkdown>
             </div>
           </div>
         </div>

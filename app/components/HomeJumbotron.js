@@ -76,7 +76,7 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
           className="absolute block sm:hidden w-full h-full will-change-transform"
         >
           <Image
-            src="/images/home_bkg_mobile.png"
+            src="/images/home_pilares_bkg_mobile.png"
             alt="Fondo Instituto de Nutrición Lala"
             fill
             priority
@@ -106,13 +106,13 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
             className="relative w-full h-full will-change-transform"
           >
             <Image
-              src="/images/home_bkg.png"
+              src="/images/home_pilares_bkg.png"
               alt="Fondo Instituto de Nutrición Lala"
               fill
               priority
               fetchPriority="high"
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
           </motion.div>
         </motion.div>
@@ -128,24 +128,6 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="absolute hidden sm:block z-20 w-full h-full pointer-events-none"
         >
-          <motion.div
-            style={{
-              scale: bgScale,
-              filter: bgBlur,
-              opacity: effectiveBgOpacity,
-            }}
-            className="relative w-full h-full will-change-transform"
-          >
-            <Image
-              src="/images/home_bkg_auxiliar.png"
-              alt="Elementos gráficos auxiliares"
-              fill
-              priority
-              fetchPriority="high"
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </motion.div>
         </motion.div>
 
         {/* Plano 2: H1 detrás del niño (z-10) */}
@@ -153,19 +135,19 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
           style={{ y: h1Y, scale: h1Scale, opacity: h1Opacity }}
           className="relative z-10 w-full will-change-transform"
         >
-          <div className="w-full px-4 sm:w-5xl mx-auto space-y-40 sm:space-y-4 mt-40 sm:mt-20">
+          <div className="w-full px-4 sm:w-3xl mx-auto space-y-40 sm:space-y-4 mt-40 sm:mt-20">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={
                 hasLoaderFinished ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
               }
               transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="text-white text-[43px] sm:text-[70px] font-black uppercase flex flex-col sm:flex-row items-start sm:justify-end"
+              className="text-[#15428C] text-[43px] sm:text-[70px] font-black uppercase flex flex-col sm:flex-row items-start sm:justify-end"
             >
-              <span className="bg-[#15428C] sm:pr-4 sm:pl-12 px-3">
+              <span className="bg-white sm:pr-4 sm:pl-12 px-3">
                 {inicio}
               </span>
-              <span className="text-[73px] sm:pr-16 sm:pl-28 px-3 leading-[80px] sm:text-[135px] sm:leading-[140px] ml-auto sm:ml-0 bg-[#15428C]">
+              <span className="text-[73px] px-3 leading-[80px] sm:text-[125px] sm:leading-[140px] ml-auto sm:ml-0 bg-white">
                 {" "}{ultima}
               </span>
             </motion.h1>
@@ -177,7 +159,7 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
           style={{ y: h2Y, scale: h2Scale, opacity: h2Opacity }}
           className="relative z-30 w-full will-change-transform"
         >
-          <div className="w-full px-4 sm:w-5xl mx-auto space-y-40 sm:space-y-4 sm:mt-1">
+          <div className="w-full px-4 sm:w-3xl mx-auto space-y-40 sm:space-y-4 sm:mt-1">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={

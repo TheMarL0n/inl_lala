@@ -64,7 +64,7 @@ const SeccionEvolucion = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#0B75B9] text-[70px]!`}
+                  className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#0B75B9] leading-20! text-[70px]!`}
                 >
                   {titulo_2}
                 </motion.span>

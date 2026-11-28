@@ -38,7 +38,7 @@ const SeccionEquipo = ({ contenido }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-              className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] text-[70px]!`}
+              className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
             >
               Equipo
             </motion.span>
