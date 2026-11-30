@@ -23,7 +23,6 @@ ul li {
 .mitosSwiper .swiper-button-next {
   color: #15428c !important;
   opacity: 1 !important;
-  margin-top: 3rem !important;
 }
 
 .swiper-button-prev {
@@ -280,11 +279,6 @@ section ul li{
 }
 
 @media (max-width: 767px) {
-
-  .swiper-button-prev,
-  .swiper-button-next {
-    position: relative !important;
-  }
 
   .swiper-button-next {
     margin-top: -45px !important;

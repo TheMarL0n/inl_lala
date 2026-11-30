@@ -110,11 +110,11 @@ const CategoriasDudas = ({ dudas, categorias_dudas }) => {
               onClick={() => handleCategoriaClick(item.id)}
               className="space-y-4 group cursor-pointer"
             >
-              <div className="relative min-h-60 sm:min-h-72 overflow-hidden">
+              <div className="relative min-h-40 sm:min-h-72 overflow-hidden">
                 <div
                   className={`bg-[#15428C]/70 absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${isActive
                       ? "opacity-0"
-                      : "opacity-0 sm:opacity-100 group-hover:opacity-0"
+                      : "opacity-100 group-hover:opacity-0"
                     }`}
                 ></div>
                 {item.imagen_principal ? (

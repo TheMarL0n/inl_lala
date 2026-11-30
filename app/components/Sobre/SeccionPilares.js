@@ -19,7 +19,7 @@ const SeccionPilares = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="contenido_destacado-alternativo py-20 overflow-x-clip">
+      <section className="contenido_destacado-alternativo py-0 sm:py-20 overflow-x-clip">
         <div className="max-w-5xl mx-auto px-4 sm:px-0">
           {(titulo_1 || titulo_2) && (
             <h2>
@@ -45,7 +45,7 @@ const SeccionPilares = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h2} text-[#164190]! text-[40px] sm:text-[150px]`}
+                  className={`inline-block ${encabezado_h2} text-[#164190]! text-[90px] sm:text-[150px]`}
                 >
                   {titulo_2}
                 </motion.span>
@@ -54,7 +54,7 @@ const SeccionPilares = ({
           )}
         </div>
 
-        <div className="max-w-5xl mx-auto relative grid grid-cols-1 sm:grid-cols-3 items-center">
+        <div className="max-w-5xl px-4 mx-auto relative grid grid-cols-1 sm:grid-cols-3 items-center">
           {imageUrl && (
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -81,7 +81,7 @@ const SeccionPilares = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.65, delay: 0.25, ease: EASE_OUT }}
-              className="sm:col-span-2 px-8 py-16 space-y-8 flex flex-col justify-center"
+              className="sm:col-span-2 px-4 py-2 sm:py-16 space-y-8 flex flex-col justify-center"
             >
               <div className="cuerpo-oscuro text-[#164190]! text-[30px]! leading-1.1">
                 <ReactMarkdown>{descripcion}</ReactMarkdown>

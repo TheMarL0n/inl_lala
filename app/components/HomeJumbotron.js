@@ -4,19 +4,19 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
 const splitTitulo = (texto = "") => {
-    if (typeof texto !== "string") return { inicio: "", ultima: "" };
-    const palabras = texto.trim().split(/\s+/).filter(Boolean);
+  if (typeof texto !== "string") return { inicio: "", ultima: "" };
+  const palabras = texto.trim().split(/\s+/).filter(Boolean);
 
-    if (palabras.length === 0) return { inicio: "", ultima: "" };
-    if (palabras.length === 1) return { inicio: "", ultima: palabras[0] };
+  if (palabras.length === 0) return { inicio: "", ultima: "" };
+  if (palabras.length === 1) return { inicio: "", ultima: palabras[0] };
 
-    return {
-        inicio: palabras.slice(0, -1).join(" "),
-        ultima: palabras.at(-1) || "",
-    };
+  return {
+    inicio: palabras.slice(0, -1).join(" "),
+    ultima: palabras.at(-1) || "",
+  };
 };
 
-const HomeJumbotron = ({titulo, subtitulo}) => {
+const HomeJumbotron = ({ titulo, subtitulo }) => {
   const [hasLoaderFinished, setHasLoaderFinished] = useState(false);
   const sectionRef = useRef(null);
 
@@ -61,7 +61,7 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[180vh] min-h-[900px]"
+      className="relative h-screen min-h-[900px]"
     >
       <div className="sticky top-0 h-screen min-h-150 max-h-225 2xl:max-h-200 overflow-hidden flex flex-col items-center justify-center sm:justify-center">
         {/* Fondo mobile */}
@@ -87,19 +87,20 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
         </motion.div>
 
         {/* Plano 1: Fondo principal (desktop) */}
+        {/* Plano 1: Fondo principal (desktop) */}
         <motion.div
-          initial={{ opacity: 0, scale: 1.15 }}
+          initial={{ opacity: 0, scale: 1.08 }}
           animate={
             hasLoaderFinished
-              ? { opacity: 1, scale: 1.1 }
-              : { opacity: 0, scale: 1.15 }
+              ? { opacity: 1, scale: 1.04 }
+              : { opacity: 0, scale: 1.08 }
           }
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="absolute hidden sm:block inset-0 w-full h-full"
         >
           <motion.div
             style={{
-              scale: bgScale,
+              scale: bgScale, // ej. useTransform(scrollYProgress, [0, 1], [1.04, 1.16])
               filter: bgBlur,
               opacity: effectiveBgOpacity,
             }}
@@ -112,23 +113,11 @@ const HomeJumbotron = ({titulo, subtitulo}) => {
               priority
               fetchPriority="high"
               sizes="100vw"
-              className="object-cover object-top"
+              className="object-cover object-center"
             />
           </motion.div>
         </motion.div>
 
-        {/* Plano 3: Niño recorte auxiliar (z-20, mismo efecto que el background) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.15 }}
-          animate={
-            hasLoaderFinished
-              ? { opacity: 1, scale: 1.1 }
-              : { opacity: 0, scale: 1.15 }
-          }
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute hidden sm:block z-20 w-full h-full pointer-events-none"
-        >
-        </motion.div>
 
         {/* Plano 2: H1 detrás del niño (z-10) */}
         <motion.div

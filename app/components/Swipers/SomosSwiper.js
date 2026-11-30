@@ -28,10 +28,10 @@ const SomosSwiper = ({ contenido = [], tipo }) => {
   };
 
   return (
-    <section className="px-4 py-20" aria-label="Sección de etapas de la vida">
+    <section className="px-4 sm:py-20" aria-label="Sección de etapas de la vida">
 
       {/* Wrapper externo con padding lateral para dejar las flechas fuera del contenido */}
-      <div className="relative max-w-6xl mx-auto px-10 sm:px-14">
+      <div className="relative max-w-6xl mx-auto px-2 sm:px-14">
         <button
           ref={setPrevEl}
           type="button"
@@ -90,7 +90,7 @@ const SomosSwiper = ({ contenido = [], tipo }) => {
                 {
                   tipo === "destacado" ? (
                     <div className="swiper-destacado max-w-7xl mx-auto relative overflow-hidden z-2 w-full grid grid-cols-1 sm:grid-cols-2 min-h-[360px]">
-                      <div className="w-full flex flex-col justify-center bg-[#164190] text-white! p-8 pr-20">
+                      <div className="w-full flex flex-col justify-center bg-[#164190] text-white! p-8 sm:pr-20">
                         <h2 className={`text-white uppercase! text-[35px] font-bold!`}>{item.titulo}</h2>
                         <ReactMarkdown>{item.contenido}</ReactMarkdown>
                       </div>

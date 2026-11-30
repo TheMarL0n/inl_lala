@@ -104,7 +104,7 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                                 animate={{ y: 0 }}
                                 exit={{ y: '100%' }}
                                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                                className="pointer-events-auto w-full h-full min-h-screen overflow-y-auto bg-[#15428C] p-6 shadow-2xl flex flex-col"
+                                className="pointer-events-auto w-full h-full min-h-screen overflow-y-auto bg-[#15428C] p-6 sm:px-20 py-12 shadow-2xl flex flex-col"
                             >
                                 <div className="flex items-center justify-between">
                                     <button
@@ -117,12 +117,12 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                                     </button>
                                 </div>
                                 <div className="mt-6 flow-root grow items-center justify-center">
-                                    <div className="py-6 text-left flex flex-col space-y-2">
+                                    <div className="text-left flex flex-col space-y-2">
                                         {menuI_tems.sort((a, b) => a.orden - b.orden).map((item, idx) => (
                                             <CustomLink
                                                 key={idx}
                                                 href={`/paginas/${item.url}`}
-                                                className="nav-item relative group block w-fit rounded-lg px-3 py-2 uppercase text-[40px] leading-1.1 font-medium text-white duration-400"
+                                                className="nav-item relative group block w-fit rounded-lg sm:px-3 py-2 uppercase text-[26px] sm:text-[40px] leading-1.1 font-medium text-white duration-400"
                                             >
                                                 <span className='relative z-2'>{item.nombre}</span>
                                                 <span className="absolute bottom-1 left-0 w-0 h-full bg-[#0B75B9] transition-all duration-300 group-hover:w-full"></span>
@@ -130,7 +130,7 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                                         ))}
                                     </div>
                                     {socialesI_tems.length > 0 ? (
-                                        <div className='w-fit ml-auto'>
+                                        <div className='w-fit ml-auto sm:-mt-23'>
                                             <Sociales socialesI_tems={socialesI_tems} />
                                         </div>
                                     ) : (

@@ -147,7 +147,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
               (
                 <>
                   <span
-                    className={`${encabezado_h3} text-white bg-[#164190] text-[46px]`}>{titulo_linea_1}</span>
+                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[46px]`}>{titulo_linea_1}</span>
                   <br />
                 </>
               )
@@ -155,7 +155,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
               ""
           }
           <span
-            className={`${encabezado_h3} ml-20 text-white bg-[#164190] text-[70px]!`}
+            className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
           >Contacto</span>
         </motion.h2>
 

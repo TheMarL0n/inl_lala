@@ -53,7 +53,7 @@ const SeccionEquipo = ({ contenido }) => {
           return (
             <section
               key={item?.id ?? idx}
-              className="contenido_destacado-alternativo py-20"
+              className="contenido_destacado-alternativo py-8"
             >
               <div className="relative grid grid-cols-1 sm:grid-cols-3 items-start">
                 {mediaUrl && (
@@ -80,7 +80,7 @@ const SeccionEquipo = ({ contenido }) => {
                   </div>
                 )}
 
-                <div className="sm:col-span-2 px-8 space-y-8 flex flex-col justify-center">
+                <div className="mt-4 sm:mt-0 sm:col-span-2 px-8 space-y-8 flex flex-col justify-center">
                   {(item?.nombre || item?.puesto) && (
                     <motion.h2
                       initial={{ opacity: 0, y: 20 }}
@@ -92,11 +92,11 @@ const SeccionEquipo = ({ contenido }) => {
                       {item?.nombre && (
                         <>
                           <span
-                            className={`${encabezado_h3} text-[#164190]! text-[40px]`}
+                            className={`${encabezado_h3} block p-0! leading-[40px]! text-left! text-[#164190]! text-[40px]`}
                           >
                             {item.nombre}
                           </span>
-                          <br />
+                          
                         </>
                       )}
 
@@ -106,7 +106,7 @@ const SeccionEquipo = ({ contenido }) => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={VIEWPORT_CONFIG}
                           transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
-                          className={`${encabezado_h2} ml-12! block text-white text-[30px]! font-light bg-[#FF0000] leading-6!`}
+                          className={`${encabezado_h2} sm:ml-12! block text-white text-[30px]! font-light bg-[#FF0000] leading-6!`}
                         >
                           {item.puesto}
                         </motion.span>
