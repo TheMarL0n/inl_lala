@@ -3,6 +3,7 @@ const isDev = process.env.NODE_ENV !== "production";
 
 const strapiOrigins = [
   "https://inl-production.up.railway.app",
+  "https://inlstrapistorage.blob.core.windows.net",
   ...(isDev ? ["http://localhost:1337"] : []),
 ].join(" ");
 
@@ -34,6 +35,11 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "inl-production.up.railway.app",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "inlstrapistorage.blob.core.windows.net",
         pathname: "/uploads/**",
       },
     ],
