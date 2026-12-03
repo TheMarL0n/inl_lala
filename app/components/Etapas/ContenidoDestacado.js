@@ -162,7 +162,7 @@ const ContenidoDestacado = ({ contenido }) => {
       >
         {/* IMAGEN IZQUIERDA: Fija (sticky) al hacer scroll */}
         <div className="sm:sticky sm:top-0 h-fit w-full">
-          <div className={`relative w-full ${contenido.imagen_izquierda ? "h-[500px] sm:h-screen" : "h-auto"}`}>
+          <div className={`relative w-full ${contenido.imagen_izquierda ? "h-[500px] sm:h-[80vh]" : "h-auto"}`}>
             {contenido.imagen_izquierda ? (
               <Image
                 src={getStrapiMedia(contenido.imagen_izquierda.url)}
@@ -179,7 +179,7 @@ const ContenidoDestacado = ({ contenido }) => {
 
         {/* TEXTO CENTRAL: Fluye de manera natural y hace scroll libremente */}
         <div
-          className={`w-full sm:col-span-2 flex flex-col items-start p-8 ${contenido.imagen_derecha || contenido.imagen_derecha ? "sm:min-h-[650px]" : "h-auto"}`}
+          className={`w-full sm:col-span-2 flex flex-col items-start p-8 ${contenido.imagen_derecha || contenido.imagen_derecha ? "sm:min-h-[450px]" : "h-auto"}`}
         >
           {masDeUnH6 ?
             <Markdown>{contenido.html}</Markdown>
@@ -198,7 +198,7 @@ const ContenidoDestacado = ({ contenido }) => {
 
         {/* IMAGEN DERECHA: Fija (sticky) al hacer scroll */}
         <div className="sm:sticky sm:top-0 h-fit w-full">
-          <div className={`relative w-full ${contenido.imagen_derecha ? "h-[500px] sm:h-screen" : "h-auto"}`}>
+          <div className={`relative w-full ${contenido.imagen_derecha ? "h-[500px] sm:h-[80vh]" : "h-auto"}`}>
             {contenido.imagen_derecha ? (
               <Image
                 src={getStrapiMedia(contenido.imagen_derecha.url)}
