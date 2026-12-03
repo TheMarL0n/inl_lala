@@ -49,7 +49,7 @@ const TemaDestacado = ({
   return (
     <section
       ref={sectionRef}
-      className="mt-20 relative sm:min-h-screen flex flex-col sm:justify-center overflow-hidden"
+      className="mt-20 relative sm:min-h-[40vh] py-10 flex flex-col sm:justify-center overflow-hidden"
     >
       {/* Imagen de fondo con efecto parallax */}
       {mediaUrl && (

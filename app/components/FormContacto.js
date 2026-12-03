@@ -116,7 +116,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
   return (
     <section
       ref={sectionRef}
-      className="section-contacto relative min-h-screen flex flex-col sm:justify-center py-20 px-4 overflow-hidden"
+      className="section-contacto relative min-h-[40vh] flex flex-col sm:justify-center py-10 px-4 overflow-hidden"
     >
       {/* Imagen de fondo con efecto parallax */}
       {mediaSrc && (

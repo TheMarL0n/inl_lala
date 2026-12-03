@@ -29,7 +29,7 @@ const SeccionProposito = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="contenido_destacado-alternativo py-20 overflow-x-clip">
+      <section className="contenido_destacado-alternativo py-10 overflow-x-clip">
         <div className="max-w-5xl mx-auto px-4 sm:px-0">
           {(titulo_1 || titulo_2) && (
             <h2>
@@ -64,7 +64,7 @@ const SeccionProposito = ({
         </div>
 
         <div className="max-w-5xl mx-auto relative grid grid-cols-1 items-center">
-          <div className="sm:col-span-2 px-8 py-16 space-y-8 flex flex-col justify-center">
+          <div className="sm:col-span-2 px-8 py-10 space-y-8 flex flex-col justify-center">
             {h3Texto && (
               <motion.h3
                 initial={{ opacity: 0, y: 24 }}

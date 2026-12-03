@@ -33,7 +33,7 @@ const MitosGrid = ({ mitos }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
       >
         {mitos.map((item, idx) => {
           const mediaUrl = getStrapiMedia(item.imagen_principal?.url);

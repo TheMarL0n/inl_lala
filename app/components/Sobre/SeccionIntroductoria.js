@@ -18,7 +18,7 @@ const SeccionIntroductoria = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="contenido_destacado bg-[#15428C] py-20 overflow-hidden">
+      <section className="contenido_destacado bg-[#15428C] py-10 overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-0">
           {(titulo_1 || titulo_2) && (
             <h2>

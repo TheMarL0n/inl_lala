@@ -40,7 +40,7 @@ const SeccionEvolucion = ({
           </div>
         )}
 
-        <div className="sm:min-h-[650px] px-8 py-16 space-y-8 flex flex-col justify-center">
+        <div className="sm:min-h-[650px] px-8 py-10 space-y-8 flex flex-col justify-center">
           {(titulo_1 || titulo_2) && (
             <h2>
               {titulo_1 && (

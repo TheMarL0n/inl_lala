@@ -138,7 +138,7 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4"
+        className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4"
       >
         {herramientas_materiales.map((item, idx) => {
           const isActive = categoriaSeleccionada === item.id;
@@ -153,7 +153,7 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
               onClick={() => handleCategoriaClick(item.id)}
               className="space-y-4 group cursor-pointer"
             >
-              <div className="relative min-h-60 sm:min-h-72 overflow-hidden">
+              <div className="relative min-h-40 sm:min-h-60 overflow-hidden">
                 <div
                   className={`bg-[#15428C]/70 absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${
                     isActive

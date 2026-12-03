@@ -62,7 +62,7 @@ const SeccionPilares = ({
               transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
               className="h-fit w-full"
             >
-              <div className="relative w-full h-[300px] sm:h-[400px] mb-4 sm:mb-0">
+              <div className="relative w-full h-[200px] mb-4 sm:mb-0">
                 <Image
                   src={imageUrl}
                   alt={imagen_principal?.alternativeText || "Ilustración representativa"}

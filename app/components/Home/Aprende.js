@@ -64,7 +64,7 @@ const Aprende = ({ titulo_video, fromPage, videos_aprende }) => {
                         : { duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }
                 }
                 suppressHydrationWarning
-                className="py-14"
+                className="py-14 max-w-5xl mx-auto"
             >
                 <Swiper
                     slidesPerView={3}
@@ -81,11 +81,11 @@ const Aprende = ({ titulo_video, fromPage, videos_aprende }) => {
                             spaceBetween: 20,
                         },
                         768: {
-                            slidesPerView: 3,
+                            slidesPerView: 4,
                             spaceBetween: 30,
                         },
                         1024: {
-                            slidesPerView: 3,
+                            slidesPerView: 4,
                             spaceBetween: 30,
                         },
                     }}
@@ -114,7 +114,7 @@ const Aprende = ({ titulo_video, fromPage, videos_aprende }) => {
                                             setSelectedVideo(item);
                                         }
                                     }}
-                                    className="relative h-95 overflow-hidden cursor-pointer flex flex-col items-center justify-center focus:outline-2 focus:outline-offset-2 focus:outline-[#15428C]"
+                                    className="relative h-60 overflow-hidden cursor-pointer flex flex-col items-center justify-center focus:outline-2 focus:outline-offset-2 focus:outline-[#15428C]"
                                 >
                                     <div className="relative z-3 w-42.5 h-42.5 rounded-full border border-white flex flex-col items-center justify-center bg-black/19 backdrop-blur-sm opacity-100 sm:opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-400">
                                         <span className="transition-transform duration-300 group-hover:rotate-90">

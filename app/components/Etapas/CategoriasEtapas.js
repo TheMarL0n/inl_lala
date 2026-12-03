@@ -158,7 +158,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
                 ></motion.div>
                 <div className="hidden sm:block absolute border-dashed border-2 border-[#164190] w-full top-3"></div>
                 <h3
-                  className={`uppercase text-[18px] leading-5 font-bold text-white sm:text-[#15428C] sm:text-center ${
+                  className={`uppercase text-[18px] leading-5 font-bold text-white sm:text-[#15428C] sm:text-center mt-4 ${
                     isActive
                       ? "opacity-0 sm:opacity-100"
                       : "opacity-100 group-hover:opacity-0 sm:group-hover:opacity-100"

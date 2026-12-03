@@ -22,7 +22,7 @@ const FooterDudas = ({ imagen_footer }) => {
     return (
         <section
             ref={containerRef}
-            className="relative h-screen min-h-150 max-h-225 flex flex-col sm:justify-center overflow-hidden"
+            className="relative h-[50vh] min-h-150 max-h-225 flex flex-col sm:justify-center overflow-hidden"
         >
             {mediaUrl && (
                 <motion.div

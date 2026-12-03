@@ -112,7 +112,7 @@ const SomosSwiper = ({ contenido = [], tipo }) => {
                   ) :
                     <div className="max-w-7xl mx-auto relative overflow-hidden z-2 grid grid-cols-1 sm:grid-cols-3 w-full justify-center items-center">
                       {mediaUrl && (
-                        <div className="w-full relative overflow-hidden h-96 sm:h-129">
+                        <div className="w-full relative overflow-hidden h-50">
                           {mediaUrl && (
                             <Image
                               src={mediaUrl}
