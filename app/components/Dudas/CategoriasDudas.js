@@ -133,7 +133,7 @@ const CategoriasDudas = ({ dudas, categorias_dudas }) => {
                   ""
                 )}
               </div>
-              <h3 className="text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-[#15428C]">
+              <h3 className="text-[18px] leading-5 font-bold text-[#15428C]">
                 {item.titulo}
               </h3>
             </motion.div>

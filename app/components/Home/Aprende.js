@@ -39,10 +39,10 @@ const Aprende = ({ titulo_video, fromPage, videos_aprende }) => {
                 >
                     {fromPage ? (
                         <h2>
-                            <span className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[46px]!`}>
+                            <span className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[36px]! leading-8!`}>
                                 Formación y
                             </span>
-                            <span className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[70px]! sm:leading-18!`}>
+                            <span className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[50px]! sm:leading-18!`}>
                                 Actualización
                             </span>
                         </h2>
@@ -135,7 +135,7 @@ const Aprende = ({ titulo_video, fromPage, videos_aprende }) => {
 
                                 <p
                                     onClick={() => setSelectedVideo(item)}
-                                    className="mx-2 text-[#15428C] text-[29px] text-center sm:text-left leading-7.5 mt-4 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-400 cursor-pointer"
+                                    className="mx-2 text-[#15428C] text-[18px] text-center sm:text-left leading-6.5 mt-4 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-400 cursor-pointer"
                                 >
                                     <strong className="font-black">{item.titulo}</strong>
                                     <br />

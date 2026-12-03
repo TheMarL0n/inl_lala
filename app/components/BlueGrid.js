@@ -96,7 +96,7 @@ const BlueGrid = ({
       });
     }
     return (
-      <section className="py-20 px-4 max-w-7xl mx-auto">
+      <section className="py-10 px-4 max-w-7xl mx-auto">
         <div className="cuadricula_azul flex flex-col gap-6">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch overflow-hidden bg-white">
             <div className="flex flex-col justify-center sm:col-span-3">

@@ -7,7 +7,7 @@ const PageTitle = ({ title_linea_1, title_linea_2 }) => {
         <h1 className="block">
           {title_linea_1 ? (
             <span
-              className={`${encabezado_h3} bg-[#0B75B9] block sm:text-[46px]! sm:leading-10!`}
+              className={`${encabezado_h3} bg-[#0B75B9] block sm:text-[36px]! sm:leading-10!`}
             >
               {title_linea_1}
             </span>
@@ -16,7 +16,7 @@ const PageTitle = ({ title_linea_1, title_linea_2 }) => {
           )}
           {title_linea_2 ? (
             <span
-              className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[70px]! sm:leading-21!`}
+              className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[50px]! sm:leading-21!`}
             >
               {title_linea_2}
             </span>

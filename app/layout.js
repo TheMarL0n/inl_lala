@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${miFuente.variable} antialiased`}>
       <body className="min-h-full flex flex-col">
-        <CustomCursor />
+        {/* <CustomCursor /> */}
         {/* Loader de presentación (Solo aparece en carga inicial o F5) */}
         <InitialLoader />
         <TransitionProvider>

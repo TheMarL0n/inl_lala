@@ -122,7 +122,7 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                                             <CustomLink
                                                 key={idx}
                                                 href={`/paginas/${item.url}`}
-                                                className="nav-item relative group block w-fit rounded-lg sm:px-3 py-2 uppercase text-[26px] sm:text-[40px] leading-1.1 font-medium text-white duration-400"
+                                                className="nav-item relative group block w-fit rounded-lg sm:px-3 py-2 uppercase text-[26px] sm:text-[30px] leading-1.1 font-medium text-white duration-400"
                                             >
                                                 <span className='relative z-2'>{item.nombre}</span>
                                                 <span className="absolute bottom-1 left-0 w-0 h-full bg-[#0B75B9] transition-all duration-300 group-hover:w-full"></span>
@@ -130,7 +130,7 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                                         ))}
                                     </div>
                                     {socialesI_tems.length > 0 ? (
-                                        <div className='w-fit ml-auto sm:-mt-23'>
+                                        <div className='w-fit ml-auto sm:-mt-18'>
                                             <Sociales socialesI_tems={socialesI_tems} />
                                         </div>
                                     ) : (

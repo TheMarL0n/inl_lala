@@ -120,7 +120,7 @@ const HomeMitosSwiper = ({ titulo_1, titulo_2, contenido, alternative, currentSl
                             <Comillas className="rotate-180 sm:-mt-12 sm:-ml-12" />
                           </span>
                           {titulo_mitos ? (
-                            <p className="text-[#15428C] font-black text-[32px] leading-[32px] mb-4!">
+                            <p className="text-[#15428C] font-black text-[26px] leading-[26px] mb-4!">
                               {titulo_mitos}
                             </p>
                           ) : (
@@ -134,7 +134,7 @@ const HomeMitosSwiper = ({ titulo_1, titulo_2, contenido, alternative, currentSl
                             ""
                           )}
                           <h2
-                            className={`text-[#15428C] ${alternative ? "text-[35px] leading-8 sm:text-[45px] sm:leading-10 font-bold" : "text-[50px] leading-12 sm:text-[60px] sm:leading-14 font-black"}`}
+                            className={`text-[#15428C] ${alternative ? "text-[35px] leading-8 sm:text-[45px] sm:leading-10 font-bold" : "text-[36px] leading-12 sm:text-[50px] sm:leading-14 font-black"}`}
                           >
                             {item.mito}
                           </h2>

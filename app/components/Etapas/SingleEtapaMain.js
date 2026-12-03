@@ -107,7 +107,7 @@ const SingleEtapaMain = ({ contenido, float, acordion, ver_mas_enlace }) => {
     return (
         <section className="px-4 py-10 relative overflow-hidden">
 
-            <div className={`max-w-5xl mx-auto clearfix transition-all ${float ? "sm:pr-[360px] md:min-h-[420px] lg:min-h-[500px]" : ""
+            <div className={`max-w-5xl mx-auto clearfix transition-all ${float ? "sm:pr-[360px] md:min-h-[360px] lg:min-h-[400px]" : ""
                 }`}>
                 <div className="prose max-w-none">
                     <ReactMarkdown

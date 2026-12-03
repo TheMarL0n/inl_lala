@@ -30,11 +30,10 @@ const SeccionPilares = ({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_CONFIG}
                     transition={{ duration: 0.55, ease: EASE_OUT }}
-                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[46px]`}
+                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[36px]`}
                   >
                     {titulo_1}
                   </motion.span>
-                  <br />
                   <br />
                 </>
               )}
@@ -45,7 +44,7 @@ const SeccionPilares = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h2} text-[#164190]! text-[90px] sm:text-[150px]`}
+                  className={`inline-block ${encabezado_h2} text-[#164190]! leading-[62px] text-[60px] sm:leading-1.1 sm:text-[100px]`}
                 >
                   {titulo_2}
                 </motion.span>
@@ -63,7 +62,7 @@ const SeccionPilares = ({
               transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
               className="h-fit w-full"
             >
-              <div className="relative w-full h-[300px] sm:h-[400px]">
+              <div className="relative w-full h-[300px] sm:h-[400px] mb-4 sm:mb-0">
                 <Image
                   src={imageUrl}
                   alt={imagen_principal?.alternativeText || "Ilustración representativa"}

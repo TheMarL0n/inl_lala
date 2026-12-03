@@ -50,7 +50,7 @@ const SeccionColaboracion = ({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_CONFIG}
                     transition={{ duration: 0.55, ease: EASE_OUT }}
-                    className={`inline-block ${encabezado_h3} text-white bg-[#0B75B9] text-[46px]`}
+                    className={`inline-block ${encabezado_h3} text-white bg-[#0B75B9] text-[36px]`}
                   >
                     {titulo_1}
                   </motion.span>
@@ -64,7 +64,7 @@ const SeccionColaboracion = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${stroke_text} [-webkit-text-stroke-color:white] text-center text-[50px]! sm:text-[120px]! leading-31 uppercase`}
+                  className={`inline-block ${stroke_text} [-webkit-text-stroke-color:white] text-center text-[36px]! sm:text-[90px]! leading-31 uppercase`}
                 >
                   {titulo_2}
                 </motion.span>

@@ -120,13 +120,13 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
         >
           <motion.span
             variants={titleLineVariants}
-            className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[46px]!`}
+            className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[36px]! leading-8!`}
           >
             Herramientas y
           </motion.span>
           <motion.span
             variants={titleLineVariants}
-            className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[70px]! sm:leading-18!`}
+            className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[50px]! sm:leading-18!`}
           >
             Materiales
           </motion.span>
@@ -175,7 +175,7 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
                   />
                 )}
               </div>
-              <h3 className="text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-[#15428C]">
+              <h3 className="text-[18px] leading-5 font-bold text-[#15428C]">
                 {item.titulo}
               </h3>
             </motion.div>

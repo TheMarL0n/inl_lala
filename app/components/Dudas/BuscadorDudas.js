@@ -47,14 +47,14 @@ const BuscadorDudas = () => {
                         value={criteria}
                         onChange={(e) => setCriteria(e.target.value)}
                         placeholder="¿Qué estás buscando?"
-                        className="border-[#164190] bg-white/70 border p-3 w-full focus:outline-0 text-[#164190] text-[28px] font-medium placeholder:text-[#164190] placeholder:text-[28px] placeholder:italic placeholder:font-medium text-center sm:text-left pr-12"
+                        className="border-[#164190] bg-white/70 border p-3 w-full focus:outline-0 text-[#164190] text-[18px] font-medium placeholder:text-[#164190] placeholder:text-[18px] placeholder:italic placeholder:font-medium text-center sm:text-left pr-12"
                     />
 
                     {criteria && (
                         <button
                             type="button"
                             onClick={handleClear}
-                            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#164190] text-2xl font-bold transition-colors"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#164190] text-[18px] font-bold transition-colors"
                             title="Limpiar búsqueda"
                         >
                             &times;
@@ -62,7 +62,7 @@ const BuscadorDudas = () => {
                     )}
                 </div>
 
-                <button type="submit" className={`${BlueButton} py-5 px-12 h-auto`}>
+                <button type="submit" className={`${BlueButton} py-3 px-12 h-auto`}>
                     Buscar
                 </button>
             </form>

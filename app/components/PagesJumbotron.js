@@ -112,7 +112,7 @@ const PagesJumbotron = ({
         )}
 
         <div className="max-w-7xl sm:w-7xl mx-auto space-y-20 sm:space-y-4 mt-40 sm:mt-20 relative z-10 px-4 sm:px-0">
-          <h1 className="text-white text-[30px] sm:text-[70px] font-black uppercase flex flex-col sm:gap-2 items-start">
+          <h1 className="text-white text-[24px] sm:text-[50px] font-black uppercase flex flex-col sm:gap-2 items-start">
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
@@ -137,7 +137,7 @@ const PagesJumbotron = ({
                 opacity: subtituloOpacity,
               }}
               suppressHydrationWarning
-              className="text-[50px] sm:text-[135px] sm:leading-33.75 ml-10 sm:ml-30 bg-[#15428C] px-3 will-change-transform"
+              className="text-[36px] sm:text-[100px] sm:leading-30 ml-10 sm:ml-20 bg-[#15428C] px-3 will-change-transform"
             >
               {subtitulo}
             </motion.span>
@@ -154,7 +154,7 @@ const PagesJumbotron = ({
             suppressHydrationWarning
             className="page_descripcion max-w-4xl mx-4 sm:mx-auto bg-white -mt-30 p-4 sm:p-20 relative z-20 min-h-37.5 will-change-[transform,opacity]"
           >
-            <div className="text-[#15428C] text-center font-medium sm:text-[40px] sm:leading-11 text-[26px]">
+            <div className="text-[#15428C] text-center font-medium sm:text-[30px] sm:leading-8 text-[26px]">
               <ReactMarkdown>{titulo_descripcion}</ReactMarkdown>
             </div>
           </motion.div>)
@@ -171,7 +171,7 @@ const PagesJumbotron = ({
           className="page_descripcion max-w-4xl mx-4 sm:mx-auto bg-white p-4 relative z-20 min-h-37.5 will-change-[transform,opacity]"
         >
           <p
-            className={`${parrafo_normal} text-[38px]! leading-11! text-[#164190]`}
+            className={`${parrafo_normal} text-[28px]! leading-8! text-[#164190]`}
           >
             {descripcion}
           </p>

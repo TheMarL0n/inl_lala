@@ -71,7 +71,7 @@ const SeccionProposito = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
-                className="font-bold! text-[30px] leading-1.1 sm:text-[90px]! sm:leading-22!"
+                className="font-bold! text-[30px] leading-[1.1] sm:text-[50px]! sm:leading-14!"
               >
                 {h3Texto}
               </motion.h3>

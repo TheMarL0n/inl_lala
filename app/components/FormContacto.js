@@ -147,7 +147,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
               (
                 <>
                   <span
-                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[46px]`}>{titulo_linea_1}</span>
+                    className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[36px] leading-8!`}>{titulo_linea_1}</span>
                   <br />
                 </>
               )
@@ -155,7 +155,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
               ""
           }
           <span
-            className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
+            className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[50px]!`}
           >Contacto</span>
         </motion.h2>
 
@@ -191,7 +191,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 maxLength={100}
                 autoComplete="given-name"
                 placeholder="Nombre"
-                className="border-b border-b-white placeholder:text-white text-[30px] text-white bg-transparent outline-none"
+                className="border-b border-b-white placeholder:text-white text-[20px] text-white bg-transparent outline-none"
               />
               <AnimatePresence mode="wait">
                 {getError("nombre") && (
@@ -219,7 +219,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 maxLength={100}
                 autoComplete="family-name"
                 placeholder="Apellido"
-                className="border-b border-b-white placeholder:text-white text-[30px] text-white bg-transparent outline-none"
+                className="border-b border-b-white placeholder:text-white text-[20px] text-white bg-transparent outline-none"
               />
               <AnimatePresence mode="wait">
                 {getError("apellido") && (
@@ -247,7 +247,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 maxLength={25}
                 autoComplete="tel"
                 placeholder="Teléfono"
-                className="border-b border-b-white placeholder:text-white text-[30px] text-white bg-transparent outline-none"
+                className="border-b border-b-white placeholder:text-white text-[20px] text-white bg-transparent outline-none"
               />
               <AnimatePresence mode="wait">
                 {getError("telefono") && (
@@ -275,7 +275,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 maxLength={150}
                 autoComplete="organization"
                 placeholder="Empresa"
-                className="border-b border-b-white placeholder:text-white text-[30px] text-white bg-transparent outline-none"
+                className="border-b border-b-white placeholder:text-white text-[20px] text-white bg-transparent outline-none"
               />
               <AnimatePresence mode="wait">
                 {getError("empresa") && (

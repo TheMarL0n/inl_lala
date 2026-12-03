@@ -82,7 +82,7 @@ const SeccionIntroductoria = ({
               transition={{ duration: 0.65, delay: 0.25, ease: EASE_OUT }}
               className="sm:col-span-2 px-8 py-16 space-y-8 flex flex-col justify-center"
             >
-              <div className="cuerpo-oscuro text-white text-[30px]! leading-1.1">
+              <div className="cuerpo-oscuro text-white text-[26px]! leading-1.1">
                 <ReactMarkdown>{descripcion}</ReactMarkdown>
               </div>
             </motion.div>

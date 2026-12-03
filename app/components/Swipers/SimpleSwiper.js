@@ -219,7 +219,7 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
                         </span>
                       </div>
                     </div>
-                    <h3 className="text-right font-bold text-[#164190]! text-[26px]! leading-[1.1] ml-auto! max-w-xl capitalize!">
+                    <h3 className="text-right font-bold text-[#164190]! text-[18px]! leading-[22px]! ml-auto! max-w-[440px] capitalize!">
                       {subtitulo}
                     </h3>
                   </div>
@@ -308,12 +308,12 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
                     </div>
                   </div>
                 ) : (
-                  <div className="max-w-7xl mx-auto relative overflow-hidden z-2 grid grid-cols-1 sm:grid-cols-3 w-full justify-center items-center">
+                  <div className="max-w-7xl mx-auto relative overflow-hidden z-2 grid grid-cols-1 sm:grid-cols-3 w-full justify-center items-center py-4 sm:py-6">
                     {(tipo === "con_indice" || mediaUrl) && (
-                      <div className="w-full relative overflow-hidden h-96 sm:h-129">
+                      <div className="w-full relative overflow-hidden h-56 sm:h-72">
                         {tipo === "con_indice" && (
                           <span
-                            className={`${stroke_text} z-2 absolute top-30 left-20 [-webkit-text-stroke-color:#15428C] text-center text-[210px]! leading-31 uppercase`}
+                            className={`${stroke_text} z-2 absolute top-6 left-6 sm:top-8 sm:left-12 [-webkit-text-stroke-color:#15428C] text-center text-[110px]! sm:text-[160px]! leading-none uppercase`}
                           >
                             {idx + 1}.
                           </span>
@@ -336,9 +336,9 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
 
                     <div
                       className={`w-full ${mediaUrl || tipo === "con_indice"
-                        ? "sm:col-span-2 p-8"
-                        : "sm:col-span-3"
-                        } flex flex-col items-start sm:bg-white`}
+                          ? "sm:col-span-2 px-6 py-4 sm:px-8 sm:py-6"
+                          : "sm:col-span-3"
+                        } flex flex-col items-start justify-center sm:bg-white`}
                     >
                       <ReactMarkdown>{item.contenido}</ReactMarkdown>
                     </div>

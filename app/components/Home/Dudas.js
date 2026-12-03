@@ -83,12 +83,12 @@ const Dudas = ({
         <h2>
           <span className={`${encabezado_h3} bg-[#0B75B9]`}>{titulo_1}</span>
           <br />
-          <span className="uppercase text-[120px] sm:text-[250px] sm:leading-55 text-[#0B75B9] font-[600]">
+          <span className="uppercase text-[90px] sm:text-[120px] sm:leading-35 text-[#0B75B9] font-[600]">
             {titulo_2}
           </span>
         </h2>
 
-        <p className={`${parrafo_normal} text-white max-w-113 mt-4 text-[25px]!`}>
+        <p className={`${parrafo_normal} text-white max-w-113 mt-4 text-[18px]! leading-[20px]!`}>
           {contenido}
         </p>
 
@@ -103,7 +103,7 @@ const Dudas = ({
               if (e.target.value === "") setBusquedaActiva(false);
             }}
             placeholder="¿Qué estás buscando?"
-            className="border-white border p-2 h-11.5 w-full sm:w-86.25 focus:outline-0 text-white text-[18px] placeholder:text-white placeholder:text-[23px] placeholder:italic"
+            className="border-white border p-2 h-11.5 w-full sm:w-86.25 focus:outline-0 text-white text-[18px] placeholder:text-white placeholder:text-[18px] placeholder:italic"
           />
           <button type="submit" className={WhiteButton}>
             Buscar

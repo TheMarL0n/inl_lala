@@ -63,7 +63,7 @@ const MitosGrid = ({ mitos }) => {
                     />
                   )}
 
-                  <h3 className="text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-white relative z-2">
+                  <h3 className="text-[18px] leading-5 font-bold text-white relative z-2">
                     {item.mito}
                   </h3>
                 </div>

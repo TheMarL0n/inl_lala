@@ -28,7 +28,7 @@ const SeccionEquipo = ({ contenido }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.55, ease: EASE_OUT }}
-              className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[46px]`}
+              className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[36px]!`}
             >
               Nuestro
             </motion.span>
@@ -38,7 +38,7 @@ const SeccionEquipo = ({ contenido }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-              className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-20! text-[70px]!`}
+              className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-16! text-[50px]!`}
             >
               Equipo
             </motion.span>
@@ -92,7 +92,7 @@ const SeccionEquipo = ({ contenido }) => {
                       {item?.nombre && (
                         <>
                           <span
-                            className={`${encabezado_h3} block p-0! leading-[40px]! text-left! text-[#164190]! text-[40px]`}
+                            className={`${encabezado_h3} block p-0! leading-[40px]! text-left! text-[#164190]! text-[36px]!`}
                           >
                             {item.nombre}
                           </span>
@@ -106,7 +106,7 @@ const SeccionEquipo = ({ contenido }) => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={VIEWPORT_CONFIG}
                           transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
-                          className={`${encabezado_h2} sm:ml-12! block text-white text-[30px]! font-light bg-[#FF0000] leading-6!`}
+                          className={`${encabezado_h2} sm:ml-12! block text-white text-[26px]! font-light bg-[#FF0000] leading-6!`}
                         >
                           {item.puesto}
                         </motion.span>

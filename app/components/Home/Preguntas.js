@@ -34,7 +34,7 @@ const CategoriaItem = ({ item, idx, total, scrollYProgress, prefersReducedMotion
         >
             <CustomLink
                 href={`/paginas/nutricion?cat=${item.id}`}
-                className="text-white block font-black uppercase text-[20px] sm:text-[38px] leading-10.5 border-b border-white py-4 hover:text-white/75 duration-400"
+                className="text-white block font-black uppercase text-[16px] sm:text-[22px] leading-10.5 border-b border-white py-4 hover:text-white/75 duration-400"
             >
                 {item.titulo}
             </CustomLink>
@@ -137,7 +137,7 @@ const Preguntas = ({titulo_1, titulo_2}) => {
                         className="will-change-transform"
                     >
                         <span
-                            className={`${stroke_text} [-webkit-text-stroke-color:white] text-[80px] sm:text-[100px] sm:leading-28 uppercase block`}
+                            className={`${stroke_text} [-webkit-text-stroke-color:white] text-[80px] leading-20 sm:text-[100px] sm:leading-24 uppercase block`}
                         >
                             {titulo_2}
                         </span>

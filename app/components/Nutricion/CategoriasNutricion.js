@@ -106,7 +106,7 @@ const CategoriasNutricion = ({ nutricion, categorias_nutricion }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
-        className="text-center text-[50px] sm:text-[90px] sm:leading-55 text-[#164190] uppercase font-[600]"
+        className="text-center text-[30px] sm:text-[60px] sm:leading-55 text-[#164190] uppercase font-[600]"
       >
         Quiero saber sobre:
       </motion.h2>
@@ -153,7 +153,7 @@ const CategoriasNutricion = ({ nutricion, categorias_nutricion }) => {
                   />
                 )}
               </div>
-              <h3 className="text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-[#15428C]">
+              <h3 className="text-[18px] leading-5 font-bold text-[#15428C]">
                 {item.titulo}
               </h3>
             </motion.div>

@@ -71,7 +71,7 @@ const ContenidoDestacado = ({ contenido }) => {
                   {contenido.titulo_linea_1}
                 </span>
                 <br />
-                <span className="text-[#0B75B9] text-[40px] sm:text-[100px]">
+                <span className="text-[#0B75B9] text-[40px] sm:text-[60px]">
                   {contenido.titulo_linea_2}
                 </span>
               </h2>
@@ -119,7 +119,7 @@ const ContenidoDestacado = ({ contenido }) => {
                   {contenido.titulo_linea_1}
                 </span>
                 <br />
-                <span className="text-[#0B75B9] text-[40px] sm:text-[100px]">
+                <span className="text-[#0B75B9] text-[40px] sm:text-[60px]">
                   {contenido.titulo_linea_2}
                 </span>
               </h2>
@@ -262,7 +262,7 @@ const ContenidoDestacado = ({ contenido }) => {
               contenido.titulo_linea_2
                 ?
                 <span
-                  className={`${contenido.color_fondo === "azul" || contenido.color_fondo === null ? "text-[#0B75B9]" : "text-[#15428C]"} text-[40px] sm:text-[100px]`}
+                  className={`${contenido.color_fondo === "azul" || contenido.color_fondo === null ? "text-[#0B75B9]" : "text-[#15428C]"} text-[40px] sm:text-[60px]`}
                 >
                   {contenido.titulo_linea_2}
                 </span>

@@ -96,7 +96,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                                             className="absolute z-1 top-0 left-0 object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" 
                                         />
                                     </div>
-                                    <h3 className="text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-[#15428C]">
+                                    <h3 className="text-[18px] leading-5 font-bold text-[#15428C]">
                                         {item.titulo || item.mito}
                                     </h3>
                                 </div>

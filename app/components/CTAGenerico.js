@@ -4,6 +4,7 @@ import CustomLink from "./Auxiliares/CustomLinks";
 const CTAGenerico = ({ array, parent }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-20">
+      <h2 className="text-white text-[30px] sm:text-[50px] leading-[30px] sm:leading-[80px] ml-auto uppercase font-[600] py-2 w-fit font-black! text-[#15428C]! text-[28px]! m-0! capitalize!">Temas relacionados:</h2>
       {array.map((item, idx) => (
               <div
                 key={idx}

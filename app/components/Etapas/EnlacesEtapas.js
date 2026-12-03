@@ -20,7 +20,7 @@ const EnlacesEtapas = ({cat_id, categorias_etapas}) => {
                                     href={`./?cat=${item.id}`}
                                     className="relative space-y-4 group"
                                 >                                    
-                                        <h3 className={`px-6 py-1 uppercase text-[18px] leading-5 sm:text-[23px] sm:leading-[1.1] font-[600] text-center transition-all ${isActive ? "text-white bg-[#0B75B9] border border-[#0B75B9]" : "text-[#15428C] bg-white border border-[#15428C]"}`}>{item.titulo}</h3>    
+                                        <h3 className={`px-6 py-1 uppercase text-[18px] leading-5 font-[600] text-center transition-all ${isActive ? "text-white bg-[#0B75B9] border border-[#0B75B9]" : "text-[#15428C] bg-white border border-[#15428C]"}`}>{item.titulo}</h3>    
                                 </CustomLink>
                             )
                         })

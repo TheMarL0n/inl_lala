@@ -90,7 +90,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
-        className="text-center text-[50px] sm:text-[90px] sm:leading-55 text-[#164190] uppercase font-[600]"
+        className="text-center text-[30px] sm:text-[60px] sm:leading-55 text-[#164190] uppercase font-[600]"
       >
         ¿qué edad buscas?:
       </motion.h2>
@@ -158,7 +158,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
                 ></motion.div>
                 <div className="hidden sm:block absolute border-dashed border-2 border-[#164190] w-full top-3"></div>
                 <h3
-                  className={`uppercase text-[18px] leading-5 sm:text-[24px] sm:leading-7 font-bold text-white sm:text-[#15428C] sm:text-center ${
+                  className={`uppercase text-[18px] leading-5 font-bold text-white sm:text-[#15428C] sm:text-center ${
                     isActive
                       ? "opacity-0 sm:opacity-100"
                       : "opacity-100 group-hover:opacity-0 sm:group-hover:opacity-100"

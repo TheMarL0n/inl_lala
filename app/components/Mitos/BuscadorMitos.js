@@ -53,13 +53,13 @@ const BuscadorMitos = ({ themes = [] }) => {
 
   return (
     <section className="px-4 py-10">
-      <div className="max-w-7xl mx-auto pb-20 px-4 space-y-12">
+      <div className="max-w-4xl mx-auto pb-20 px-4 space-y-12">
         <div className="text-center flex flex-col items-center space-y-4">
-          <h3 className={`${encabezado_h2} text-[#15428C]! text-[40px]! m-0!`}>
+          <h3 className={`${encabezado_h2} text-[#15428C]! text-[30px]! m-0!`}>
             ¿No encontraste la respuesta que buscabas?
           </h3>
           <p
-            className={`${parrafo_normal} text-[#15428C] text-[40px]! leading-11.5!`}
+            className={`${parrafo_normal} text-[#15428C] text-[30px]! leading-8!`}
           >
             Déjanos tu pregunta sobre nutrición y lácteos. Revisaremos las dudas
             más frecuentes para responder las dudas más frecuentes con

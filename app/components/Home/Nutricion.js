@@ -42,14 +42,14 @@ const Nutricion = ({
             </span>
             <br />
             <span
-              className={`${encabezado_h2} bg-[#164190] block ml-auto text-white px-9! py-1`}
+              className={`${encabezado_h2} bg-[#164190] block sm:ml-80! text-white px-9! py-1`}
             >
               {titulo_2}
             </span>
           </motion.h2>
         </div>
 
-        <div className="max-w-6xl flex mt-18 gap-4 sm:gap-12 items-center sm:items-end">
+        <div className="max-w-4xl flex mt-18 gap-4 sm:gap-12 items-center sm:items-end">
           <motion.div
             style={{ y: imageY }}
             initial={{ opacity: 0 }}
@@ -73,7 +73,7 @@ const Nutricion = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={`${parrafo_normal} text-[#15428C] sm:mb-30 sm:text-[38px]! leading-[1.2]!`}
+            className={`${parrafo_normal} text-[#15428C] sm:mb-30 sm:text-[24px]! leading-[1.2]!`}
           >
             <ReactMarkdown>{contenido}</ReactMarkdown>
           </motion.div>

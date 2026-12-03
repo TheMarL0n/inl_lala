@@ -56,13 +56,13 @@ const AlianzasColaboraciones = ({ colaboradores }) => {
         >
           <motion.span
             variants={titleLineVariants}
-            className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[46px]!`}
+            className={`${encabezado_h3} bg-[#164190] hidden sm:block sm:text-[36px]! leading-8!`}
           >
             Alianzas y
           </motion.span>
           <motion.span
             variants={titleLineVariants}
-            className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[70px]! sm:leading-18!`}
+            className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[50px]! sm:leading-18!`}
           >
             Colaboraciones
           </motion.span>

@@ -78,12 +78,12 @@ const TemaDestacado = ({
           >
             <motion.h2 variants={elementVariants}>
               <a href={`${enlace_tema_destacado}`}>
-                <span className={`${encabezado_h3} bg-[#164190] sm:text-[46px]!`}>
+                <span className={`${encabezado_h3} bg-[#164190] sm:text-[36px]!`}>
                   {titulo_tema_destacado}
                 </span>
                 <br />
                 <span
-                  className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[70px]! sm:leading-18!`}
+                  className={`${encabezado_h3} bg-[#164190] sm:ml-26 sm:text-[50px]! sm:leading-18!`}
                 >
                   {subtitulo_tema_destacado}
                 </span>
@@ -92,7 +92,7 @@ const TemaDestacado = ({
 
             <motion.p
               variants={elementVariants}
-              className={`${parrafo_normal} text-white font-medium text-[34px]! leading-9 max-w-md sm:ml-26 mt-6`}
+              className={`${parrafo_normal} text-white font-medium text-[28px]! leading-9 max-w-md sm:ml-26 mt-6`}
             >
               {descripcion_tema_destacado}
             </motion.p>
