@@ -1,8 +1,24 @@
 "use client";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import CustomLink from "../Auxiliares/CustomLinks";
 import { getStrapiMedia } from "@/app/lib/strapi-media";
+
+function useIsDesktop(breakpointPx = 640) {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(`(min-width: ${breakpointPx}px)`);
+    const updateMatch = () => setIsDesktop(mediaQuery.matches);
+
+    updateMatch();
+    mediaQuery.addEventListener("change", updateMatch);
+    return () => mediaQuery.removeEventListener("change", updateMatch);
+  }, [breakpointPx]);
+
+  return isDesktop;
+}
 
 const easeSmooth = [0.22, 1, 0.36, 1];
 
@@ -26,13 +42,17 @@ const cardVariants = {
 };
 
 const MitosGrid = ({ mitos }) => {
+  const isDesktop = useIsDesktop(640);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = isDesktop && !prefersReducedMotion;
+
   return (
     <section className="py-20 px-4">
       <motion.div
-        variants={gridVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
+        variants={shouldAnimate ? gridVariants : undefined}
+        initial={shouldAnimate ? "hidden" : false}
+        whileInView={shouldAnimate ? "visible" : undefined}
+        viewport={shouldAnimate ? { once: true, amount: 0.15 } : undefined}
         className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
       >
         {mitos.map((item, idx) => {
@@ -41,9 +61,9 @@ const MitosGrid = ({ mitos }) => {
           return (
             <motion.div
               key={item.id || item.slug || idx}
-              variants={cardVariants}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.25 }}
+              variants={shouldAnimate ? cardVariants : undefined}
+              whileHover={shouldAnimate ? { y: -4 } : undefined}
+              transition={shouldAnimate ? { duration: 0.25 } : undefined}
             >
               <CustomLink
                 href={`/paginas/mitos-y-realidades/${item.slug}`}

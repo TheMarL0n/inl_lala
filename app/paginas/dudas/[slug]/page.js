@@ -251,27 +251,27 @@ async function DudaContent({ slug }) {
       },
       ...(title && answerText
         ? [
-            {
-              "@type": "QAPage",
-              "@id": `${canonicalUrl}#qapage`,
-              mainEntity: {
-                "@type": "Question",
-                name: title,
-                text: title,
-                answerCount: 1,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: answerText,
-                  url: canonicalUrl,
-                  author: {
-                    "@type": "Organization",
-                    name: "Instituto de Nutrición Lala",
-                    url: SITE_URL,
-                  },
+          {
+            "@type": "QAPage",
+            "@id": `${canonicalUrl}#qapage`,
+            mainEntity: {
+              "@type": "Question",
+              name: title,
+              text: title,
+              answerCount: 1,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: answerText,
+                url: canonicalUrl,
+                author: {
+                  "@type": "Organization",
+                  name: "Instituto de Nutrición Lala",
+                  url: SITE_URL,
                 },
               },
             },
-          ]
+          },
+        ]
         : []),
     ],
   };
@@ -283,7 +283,7 @@ async function DudaContent({ slug }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Header menuI_tems={menuItems} socialesI_tems={socialesItems}/>
+      <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <PagesSmallJumbotron background={background} />
       <Breadcrumbs
         title={title}
@@ -384,10 +384,6 @@ async function DudaContent({ slug }) {
         })}
       </article>
 
-      {etapasRelacionadas.length > 0 && (
-        <CTAGenerico array={etapasRelacionadas} parent={"dudas"} />
-      )}
-
       {referencias ? <Referencias contenido={referencias} /> : ""}
 
       <PaginasNavegacion
@@ -395,6 +391,11 @@ async function DudaContent({ slug }) {
         parent_url={"dudas"}
         currentTheme={currentEtapa}
       />
+
+      {etapasRelacionadas.length > 0 && (
+        <CTAGenerico array={etapasRelacionadas} parent={"dudas"} />
+      )}
+
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );

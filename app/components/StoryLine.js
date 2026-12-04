@@ -19,7 +19,7 @@ const StoryLine = ({ contenido, tipo }) => {
   return (
     <section id="storyline_at_top" className="py-10 px-4">
       <div
-        className="relative max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-[repeat(var(--total-cols),minmax(0,1fr))]"
+        className="relative max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-[repeat(var(--total-cols),minmax(0,1fr))]"
         style={{
           "--total-cols": contenido.length,
         }}
@@ -37,7 +37,7 @@ const StoryLine = ({ contenido, tipo }) => {
                   <div className="hidden sm:block relative z-2 w-7 h-7 rounded-full bg-[#0B75B9] group-hover:bg-[#15428C] mx-auto border-2 border-[#15428C] duration-400"></div>
                   <div className="hidden sm:block absolute border-dashed border-2 border-[#164190] w-full top-3"></div>
                   <h3
-                    className={`uppercase text-[18px]! leading-5 sm:text-[24px] sm:leading-7 font-bold! text-white sm:text-[#15428C]! sm:text-center`}
+                    className={`hidden sm:block uppercase text-[18px]! leading-5 sm:text-[24px] sm:leading-7 font-bold! text-white sm:text-[#15428C]! sm:text-center`}
                   >
                     {item.titulo}
                   </h3>

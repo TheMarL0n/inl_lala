@@ -13,7 +13,7 @@ const TituloDestacado = ({ title_linea_1, title_linea_2, color_fondo_1, color_fo
 
     return (
         <section className="text-destacado relative overflow-hidden my-20">
-            <div className={`relative ${background.url ? "h-screen sm:h-[600px] min-h-150 max-h-225 2xl:max-h-200" : ""} flex flex-col sm:justify-center w-full`}>
+            <div className={`relative ${background.url ? "py-10 h-auto min-h-100 max-h-225 2xl:max-h-200" : ""} flex flex-col sm:justify-center w-full`}>
                 {background.url ?
                     <Image
                         src={getStrapiMedia(background.url)}
@@ -30,7 +30,7 @@ const TituloDestacado = ({ title_linea_1, title_linea_2, color_fondo_1, color_fo
                     :
                     ""
                 }
-                <div className={`w-full sm:w-7xl max-w-7xl px-4 sm:px-0 mx-auto ${background.url ? "mt-20 mb-10" : ""}`}>
+                <div className={`w-full sm:w-5xl max-w-5xl px-4 sm:px-0 mx-auto ${background.url ? "mt-20 mb-10" : ""}`}>
                     {title_linea_1 || title_linea_2 ? (
                         <h2 className="block mb-2">
                             {title_linea_1 ? (

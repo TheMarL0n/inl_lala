@@ -337,10 +337,6 @@ async function EtapaContent({ slug }) {
         })}
       </article>
 
-      {etapasRelacionadas.length > 0 && (
-        <CTAGenerico array={etapasRelacionadas} parent={"etapas"} />
-      )}
-
       <Referencias contenido={referencias} />
 
       <PaginasNavegacion
@@ -348,6 +344,11 @@ async function EtapaContent({ slug }) {
         parent_url={"etapas"}
         currentTheme={currentEtapa}
       />
+
+      {etapasRelacionadas.length > 0 && (
+        <CTAGenerico array={etapasRelacionadas} parent={"etapas"} />
+      )}
+      
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );

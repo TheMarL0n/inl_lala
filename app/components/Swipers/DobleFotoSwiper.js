@@ -40,6 +40,7 @@ const DobleFotoSwiper = ({ contenido, tipo }) => {
           navigation={true}
           autoplay={{
             delay: 4500,
+            pauseOnMouseEnter: true,
             disableOnInteraction: false,
           }}
           onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
@@ -147,6 +148,7 @@ const DobleFotoSwiper = ({ contenido, tipo }) => {
         navigation={true}
         autoplay={{
           delay: 4500,
+          pauseOnMouseEnter: true,
           disableOnInteraction: false,
         }}
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}

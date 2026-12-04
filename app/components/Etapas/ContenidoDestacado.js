@@ -141,7 +141,7 @@ const ContenidoDestacado = ({ contenido }) => {
                 alt="Profesional de la salud revisando información científica y nutricional"
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-contain object-center"
+                className="object-cover sm:object-contain object-center"
               />
             ) : (
               ""
@@ -222,7 +222,7 @@ const ContenidoDestacado = ({ contenido }) => {
     >
       {contenido.imagen_destacada ? (
         <div className="sm:sticky sm:top-0 h-fit w-full">
-          <div className="relative w-full h-[500px] sm:h-screen">
+          <div className={`relative w-full h-[500px] ${contenido.tipo === "oscuro" ? "sm:h-screen" : ""}`}>
             <Image
               src={getStrapiMedia(contenido.imagen_destacada.url)}
               alt="Ilustración representativa derecha"
@@ -248,11 +248,10 @@ const ContenidoDestacado = ({ contenido }) => {
               ?
               <>
                 <span
-                  className={`${encabezado_h3} ${contenido.color_fondo === "azul" || contenido.color_fondo === null ? "bg-[#0B75B9] text-[#15428C]!" : "bg-[#15428C] text-[#0B75B9]!"} text-[46px]`}
+                  className={`${encabezado_h3} ${contenido.color_fondo === "azul" || contenido.color_fondo === null ? "bg-[#0B75B9] text-[#15428C]!" : "bg-[#15428C] text-[#0B75B9]!"} block mb-1`}
                 >
                   {contenido.titulo_linea_1}
                 </span>
-                <br />
               </>
               :
               ""

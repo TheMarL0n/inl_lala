@@ -258,7 +258,7 @@ async function NutricionContent({ slug }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Header menuI_tems={menuItems} socialesI_tems={socialesItems}/>
+      <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <PagesSmallJumbotron background={background} />
       <Breadcrumbs
         title={title}
@@ -376,10 +376,6 @@ async function NutricionContent({ slug }) {
         })}
       </article>
 
-      {etapasRelacionadas.length > 0 && (
-        <CTAGenerico array={etapasRelacionadas} parent={"nutricion"} />
-      )}
-
       {referencias ? <Referencias contenido={referencias} /> : ""}
 
       <PaginasNavegacion
@@ -387,6 +383,11 @@ async function NutricionContent({ slug }) {
         parent_url={"nutricion"}
         currentTheme={currentEtapa}
       />
+
+      {etapasRelacionadas.length > 0 && (
+        <CTAGenerico array={etapasRelacionadas} parent={"nutricion"} />
+      )}
+
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );

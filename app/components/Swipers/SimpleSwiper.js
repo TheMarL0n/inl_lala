@@ -113,7 +113,7 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
               swiper.navigation.update();
             }
           }}
-          slidesPerView={diapositivas}
+          slidesPerView={1}
           spaceBetween={30}
           autoHeight={true}
           navigation={
@@ -124,8 +124,17 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
               }
               : false
           }
+          breakpoints={{
+            640: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: diapositivas || 3,
+            },
+          }}
           autoplay={{
             delay: 4500,
+            pauseOnMouseEnter: true,
             disableOnInteraction: false,
           }}
           onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
@@ -189,15 +198,15 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
                       </h5>
                     )}
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center relative w-full">
+                    <div className="flex flex-row items-center justify-center relative w-full">
                       <span
-                        className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[40px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase z-10`}
+                        className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[90px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase z-10`}
                       >
                         {tituloH2.slice(0, Math.ceil(tituloH2.length / 2))}
                       </span>
 
                       {mediaUrl && (
-                        <div className="w-full max-w-[300px] h-[300px] relative overflow-hidden z-20 -m-20">
+                        <div className="w-full sm:max-w-[300px] h-[200px] sm:h-[300px] relative overflow-hidden z-20 -m-20">
                           <Image
                             src={mediaUrl}
                             alt={
@@ -213,19 +222,19 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
 
                       <div className="flex flex-col space-y-2 z-10 text-center sm:text-left">
                         <span
-                          className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[40px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase`}
+                          className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[90px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase`}
                         >
                           {tituloH2.slice(Math.ceil(tituloH2.length / 2))}
                         </span>
                       </div>
                     </div>
-                    <h3 className="text-right font-bold text-[#164190]! text-[18px]! leading-[22px]! ml-auto! max-w-[440px] capitalize!">
+                    <h3 className="text-right font-bold text-[#164190]! text-[18px]! leading-[22px]! ml-auto! max-w-[440px] capitalize! mt-6!">
                       {subtitulo}
                     </h3>
                   </div>
                 ) : tipo === "destacado" ? (
                   <div className="swiper-destacado max-w-7xl mx-auto relative overflow-hidden z-2 w-full grid grid-cols-1 sm:grid-cols-2 min-h-[360px]">
-                    <div className="w-full flex flex-col justify-end sm:bg-[#164190] text-white! p-8 pr-20">
+                    <div className="w-full flex flex-col justify-end bg-[#164190] text-white! p-8 pr-20">
                       <ReactMarkdown>{item.contenido}</ReactMarkdown>
                     </div>
 
@@ -336,8 +345,8 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
 
                     <div
                       className={`w-full ${mediaUrl || tipo === "con_indice"
-                          ? "sm:col-span-2 px-6 py-4 sm:px-8 sm:py-6"
-                          : "sm:col-span-3"
+                        ? "sm:col-span-2 px-6 py-4 sm:px-8 sm:py-6"
+                        : "sm:col-span-3"
                         } flex flex-col items-start justify-center sm:bg-white`}
                     >
                       <ReactMarkdown>{item.contenido}</ReactMarkdown>

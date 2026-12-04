@@ -90,7 +90,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
-        className="text-center text-[30px] sm:text-[60px] sm:leading-55 text-[#164190] uppercase font-[600]"
+        className="text-center text-[30px] sm:text-[60px] sm:leading-55 text-[#164190] uppercase font-[600] mb-4 sm:mb-0"
       >
         ¿qué edad buscas?:
       </motion.h2>
@@ -120,7 +120,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className="relative min-h-57 max-h-57 mx-2 overflow-hidden"
+                className="relative sm:min-h-57 min-h-45 sm:max-h-57 max-h-45 mx-2 overflow-hidden"
               >
                 <div
                   className={`bg-[#164190] sm:bg-white absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${

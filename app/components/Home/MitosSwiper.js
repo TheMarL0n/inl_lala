@@ -56,7 +56,7 @@ const MitosSwiper = ({ contenido, alternative, currentSlug, titulo_mitos }) => {
                     autoplay={{
 
                         delay: 4500,
-
+                        pauseOnMouseEnter: true,
                         disableOnInteraction: false,
 
                     }}

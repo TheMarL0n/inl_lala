@@ -111,8 +111,8 @@ const PagesJumbotron = ({
           ""
         )}
 
-        <div className="max-w-7xl sm:w-7xl mx-auto space-y-20 sm:space-y-4 mt-40 sm:mt-20 relative z-10 px-4 sm:px-0">
-          <h1 className="text-white text-[24px] sm:text-[50px] font-black uppercase flex flex-col sm:gap-2 items-start">
+        <div className="max-w-7xl sm:w-7xl mx-auto space-y-20 sm:space-y-4 h-full flex flex-col justify-center  relative z-10 px-4 sm:px-0">
+          <h1 className="text-white text-[34px] sm:text-[50px] font-black uppercase flex flex-col sm:gap-2 items-start">
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
@@ -137,7 +137,7 @@ const PagesJumbotron = ({
                 opacity: subtituloOpacity,
               }}
               suppressHydrationWarning
-              className="text-[36px] sm:text-[100px] sm:leading-30 ml-10 sm:ml-20 bg-[#15428C] px-3 will-change-transform"
+              className="text-[46px] sm:text-[100px] sm:leading-30 ml-10 sm:ml-20 bg-[#15428C] px-3 will-change-transform"
             >
               {subtitulo}
             </motion.span>

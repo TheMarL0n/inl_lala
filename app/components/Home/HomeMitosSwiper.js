@@ -93,6 +93,7 @@ const HomeMitosSwiper = ({ titulo_1, titulo_2, contenido, alternative, currentSl
               autoplay={{
                 delay: 4500,
                 disableOnInteraction: false,
+                pauseOnMouseEnter: true,
               }}
               modules={[Navigation, Autoplay]}
               className="mitosSwiper"

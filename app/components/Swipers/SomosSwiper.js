@@ -76,6 +76,7 @@ const SomosSwiper = ({ contenido = [], tipo }) => {
           }
           autoplay={{
             delay: 4500,
+            pauseOnMouseEnter: true,
             disableOnInteraction: false,
           }}
           modules={[Navigation, Autoplay]}

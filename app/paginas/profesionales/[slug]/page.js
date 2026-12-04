@@ -395,10 +395,6 @@ async function ProfesionalesContent({ slug }) {
         })}
       </article>
 
-      {profesionalesRalacionados.length > 0 && (
-        <CTAGenerico array={profesionalesRalacionados} parent={"profesionales"} />
-      )}
-
       {referencias ? <Referencias contenido={referencias} /> : ""}
 
       <PaginasNavegacion
@@ -406,6 +402,11 @@ async function ProfesionalesContent({ slug }) {
         parent_url={"profesionales"}
         currentTheme={currentProfesionales}
       />
+
+      {profesionalesRalacionados.length > 0 && (
+        <CTAGenerico array={profesionalesRalacionados} parent={"profesionales"} />
+      )}
+      
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );

@@ -31,7 +31,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
         .slice(0, 4)
 
     return (
-        <section className="px-4 py-20">
+        <section className="px-4 pt-10">
             <div className="max-w-7xl mx-auto">
                 {/* Botones de Artículo Anterior y Siguiente */}
                 <div className="flex justify-between items-center w-full border-b border-[#15428C] pb-12 mb-12">
@@ -44,7 +44,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                             <ChevronDown className={`-rotate-90`} />
                             <span>
                                 <span className="block text-xs text-gray-400 font-normal">Anterior</span>
-                                {prevTheme.titulo || prevTheme.mito}
+                                <span className="hidden sm:block">{prevTheme.titulo || prevTheme.mito}</span>
                             </span>
                         </CustomLink>
                     ) : (
@@ -61,7 +61,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                         >
                             <span>
                                 <span className="block text-xs text-gray-400 font-normal">Siguiente</span>
-                                {nextTheme.titulo || nextTheme.mito}
+                                <span className="hidden sm:block">{nextTheme.titulo || nextTheme.mito}</span>
                             </span>
                             <ChevronDown className={`rotate-90`} />
                         </CustomLink>
@@ -74,7 +74,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                 </div>
 
                 {/* Sección de Explorar Relacionados */}
-                <h2 className={`${encabezado_h2} text-[#15428C]! text-[40px]! m-0!`}>Sigue explorando</h2>
+                {/* <h2 className={`${encabezado_h2} text-[#15428C]! text-[40px]! m-0!`}>Sigue explorando</h2>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 mt-8">
                     {
@@ -85,9 +85,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                                 className="flex flex-col justify-between space-y-4 group cursor-pointer"
                             >
                                 <div className="space-y-4">
-                                    <div className="relative min-h-60 sm:min-h-72 overflow-hidden rounded-lg">
-                                        {/* Imagen optimizada con Next.js Image */}
-                                        
+                                    <div className="relative min-h-60 sm:min-h-72 overflow-hidden rounded-lg">                                        
                                         <Image 
                                             src={getStrapiMedia(item.imagen_principal?.url)} 
                                             alt={item.titulo || item.mito} 
@@ -104,7 +102,7 @@ const PaginasNavegacion = ({ themes, parent_url, currentTheme }) => {
                             </CustomLink>
                         ))
                     }
-                </div>
+                </div> */}
             </div>
         </section>
     )

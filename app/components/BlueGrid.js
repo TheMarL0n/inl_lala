@@ -342,7 +342,7 @@ const BlueGrid = ({
         <div
           className={`relative cuadricula_azul max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4`}
         >
-          <div className="absolute w-full sm:top-0 sm:left-0 flex flex-col">
+          <div className="hidden sm:flex flex-col absolute w-full sm:top-0 sm:left-0">
             <span
               className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-[90px]! sm:text-[210px]! sm:leading-[160px] uppercase ml-36`}
             >
@@ -365,7 +365,11 @@ const BlueGrid = ({
               return (
                 <div
                   key={idx}
-                  className={`${fondosOscuros[item.color_fondo] || fondosOscuros.blanco} ${tieneImagen ? "grid grid-cols-2 items-end" : ""} min-h-[226px] relative overflow-hidden flex flex-col justify-center items-start ${item.imagen ? "" : "p-4"
+                  className={`
+                  ${fondosOscuros[item.color_fondo] || fondosOscuros.blanco} 
+                  ${tieneImagen ? "grid grid-cols-2 items-end" : ""} 
+                  ${fondosOscuros[item.color_fondo] === "bg-transparent" || fondosOscuros[item.color_fondo] === undefined ? "hidden sm:block": ""} 
+                  min-h-[226px] relative overflow-hidden flex flex-col justify-center items-start ${item.imagen ? "" : "p-4"
                     }`}
                 >
                   {item.imagen ? (
@@ -677,7 +681,7 @@ const BlueGrid = ({
                     key={item.id ?? `${filaIdx}-${idx}`}
                     className={`
                     ${fondosOscuros[item.color_fondo] || "bg-transparent"} 
-                    ${tieneImagen ? "grid grid-cols-2 items-end" : ""} 
+                    ${tieneImagen ? "grid grid-cols-1 sm:grid-cols-2 items-end" : ""} 
                     ${esAnchoDoble ? "col-span-2 bg-transparent" : "col-span-1"} 
                     h-full min-h-[226px] ${fondosOscuros !== "" ? "text-[#15428C]" : "text-white"} relative overflow-hidden flex flex-col justify-center items-start 
                     ${item.imagen ? "" : "p-4"}
