@@ -56,7 +56,7 @@ export const metadata = {
 export default async function Home() {
   const [responseContenido, responseMitos, responseMenu, responseSociales, responseVideos] = await Promise.all(
     [
-      fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=imagen_movil&populate[3]=pagina_inicio&populate[4]=pagina_inicio.imagen_sobre_inl&populate[5]=pagina_inicio.imagen_dudas`),
+      fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=imagen_movil&populate[3]=pagina_inicio&populate[4]=pagina_inicio.imagen_sobre_inl&populate[5]=pagina_inicio.imagen_dudas&populate[6]=pagina_inicio.imagen_profesionales`),
       fetchAPI(`/mitos-y-realidades?populate[0]=imagen_principal`),
       fetchAPI(`/item-menus`),
       fetchAPI(`/redes-sociales`),
@@ -127,8 +127,6 @@ export default async function Home() {
           :
           ""
       }
-
-
       <Preguntas titulo_1={data.pagina_inicio.titulo_nutricion_1} titulo_2={data.pagina_inicio.titulo_nutricion_2} />
       <HomeMitosSwiper titulo_1={data.pagina_inicio.titulo_mitos_1} titulo_2={data.pagina_inicio.titulo_mitos_2} contenido={allMitosFromStrapi} />
       <Profesionales titulo_profesionales={data.pagina_inicio.titulo_profesionales} contenido={data.pagina_inicio.contenido_profesionales} imagen_destacada={data.pagina_inicio.imagen_profesionales} />
