@@ -332,7 +332,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2"
           >
             <p className="text-white/90 text-sm">
-              Al enviar este formulario aceptas nuestro{" "}
+              <span className="text-white/90! text-sm">Al enviar este formulario aceptas nuestro{" "}</span>
               <a
                 href=""
                 target="_blank"

@@ -1,5 +1,5 @@
 export function getStrapiMedia(url) {
-  const host = "https://inl-production.up.railway.app"
+  const host = "https://prdinlstrapilalamx-csd6dthsara9hsae.eastus2-01.azurewebsites.net"
   if (!url || typeof url !== "string") return null;
 
   const trimmedUrl = url.trim();
