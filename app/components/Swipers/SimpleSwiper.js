@@ -198,15 +198,30 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
                       </h5>
                     )}
 
+                    {mediaUrl && (
+                        <div className="max-w-[200px] h-[200px] relative overflow-hidden z-20 block sm:hidden mx-auto">
+                          <Image
+                            src={mediaUrl}
+                            alt={
+                              item.imagen.alternativeText ||
+                              `Imagen que representa lo relacionado a ${tituloH2}`
+                            }
+                            fill
+                            sizes="(max-width: 640px) 100vw, 300px"
+                            className="object-contain"
+                          />
+                        </div>
+                      )}
+
                     <div className="flex flex-row items-center justify-center relative w-full">
                       <span
-                        className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[90px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase z-10`}
+                        className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[70px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase z-10`}
                       >
                         {tituloH2.slice(0, Math.ceil(tituloH2.length / 2))}
                       </span>
 
                       {mediaUrl && (
-                        <div className="w-full sm:max-w-[300px] h-[200px] sm:h-[300px] relative overflow-hidden z-20 -m-20">
+                        <div className="w-full sm:max-w-[300px] h-[300px] relative overflow-hidden z-20 -m-20 hidden sm:block">
                           <Image
                             src={mediaUrl}
                             alt={
@@ -222,7 +237,7 @@ const SimpleSwiper = ({ contenido = [], tipo, diapositivas }) => {
 
                       <div className="flex flex-col space-y-2 z-10 text-center sm:text-left">
                         <span
-                          className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[90px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase`}
+                          className={`${stroke_text} [-webkit-text-stroke-color:#15428C] text-center text-[70px]! sm:text-[210px]! leading-1.1 sm:leading-none uppercase`}
                         >
                           {tituloH2.slice(Math.ceil(tituloH2.length / 2))}
                         </span>

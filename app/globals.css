@@ -86,7 +86,7 @@ ul li {
   margin: 0 0 1rem;
 }
 
-.custom_article-etapas section.section-contacto p{
+.custom_article-etapas section.section-contacto p {
   color: inherit;
 }
 
@@ -94,7 +94,7 @@ ul li {
   color: #ffffff;
 }
 
-.custom_article-etapas section#storyline_at_top .sl-estatica p{
+.custom_article-etapas section#storyline_at_top .sl-estatica p {
   color: inherit;
 }
 
@@ -106,9 +106,11 @@ ul li {
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
-section ul li{
+
+section ul li {
   line-height: 1.1;
 }
+
 .seccion-referencias ul {
   color: #15428c;
   font-size: 18px;
@@ -186,7 +188,7 @@ section ul li{
   color: #15428c;
 }
 
-.custom_article-etapas section.seccion-tabla p{
+.custom_article-etapas section.seccion-tabla p {
   margin-bottom: 0;
 }
 
@@ -198,13 +200,14 @@ section ul li{
   line-height: 1.1;
 }
 
-.custom_article-etapas section .etapasSwiper .multislide h2{
+.custom_article-etapas section .etapasSwiper .multislide h2 {
   text-transform: uppercase !important;
   font-size: 30px !important;
   color: #0B75B9;
   font-weight: 100;
 }
-.custom_article-etapas section .etapasSwiper .multislide h4{
+
+.custom_article-etapas section .etapasSwiper .multislide h4 {
   text-transform: uppercase !important;
   font-size: 20px !important;
   line-height: 1.1;
@@ -253,8 +256,7 @@ section ul li{
 .custom_article-etapas section.contenido_destacado p,
 .custom_article-etapas section.contenido_destacado .cuerpo-oscuro h2,
 .custom_article-etapas section.contenido_destacado .cuerpo-oscuro h3,
-.custom_article-etapas section.contenido_destacado .cuerpo-oscuro ul li
- {
+.custom_article-etapas section.contenido_destacado .cuerpo-oscuro ul li {
   color: #ffffff;
 }
 
@@ -265,12 +267,13 @@ section ul li{
   margin: 0;
 }
 
-.carusel-imagen-abajo .swiper-wrapper{
+.carusel-imagen-abajo .swiper-wrapper {
   align-items: flex-end;
 }
 
 @layer base {
   @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
     body.has-custom-cursor,
     body.has-custom-cursor * {
       cursor: none !important;
@@ -299,4 +302,12 @@ section ul li{
     font-size: 30px;
     line-height: 1.1;
   }
+
+  .custom_article-etapas section .dobleFotoSwiper h3 {
+    font-size: 20px !important;
+  }
+
+  .custom_article-etapas section .etapasSwiper .swiper-centrado h2 {
+  font-size: 30px;
+}
 }

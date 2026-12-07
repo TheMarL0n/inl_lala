@@ -1,21 +1,32 @@
 
 export const MenuBarIcon = (props) => (
-    <svg width="63" height="43" viewBox="0 0 63 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="63" height="43" viewBox="0 0 63 43" fill="none" >
         <path d="M59.2939 7L62.7939 7L62.7939 2.13977e-06L59.2939 2.44575e-06L59.2939 3.5L59.2939 7ZM0 3.50001L3.0598e-07 7.00001L59.2939 7L59.2939 3.5L59.2939 2.44575e-06L-3.0598e-07 7.62939e-06L0 3.50001Z" fill="#15428C" />
         <path d="M59.2941 42.9883L62.7941 42.9883L62.7941 35.9883L59.2941 35.9883L59.2941 39.4883L59.2941 42.9883ZM0 39.4883L3.0598e-07 42.9883L59.2941 42.9883L59.2941 39.4883L59.2941 35.9883L-3.0598e-07 35.9883L0 39.4883Z" fill="#15428C" />
         <path d="M59.2939 24.9941L62.7939 24.9941L62.7939 17.9941L59.2939 17.9941L59.2939 21.4941L59.2939 24.9941ZM19.9004 21.4941L19.9004 24.9941L59.2939 24.9941L59.2939 21.4941L59.2939 17.9941L19.9004 17.9941L19.9004 21.4941Z" fill="#15428C" />
     </svg>
 );
 
+export const MenuBarIconSmall = (props) => (
+    <svg width="43" height="32" viewBox="0 0 43 32" fill="none" >
+        <path d="M40.6,5.21h2.4V0h-2.4V5.21ZM0,2.61v2.6h40.6V0H0v2.61Z" fill="#15428C" />
+        <path d="M40.6,32h2.4v-5.21h-2.4V32ZM0,29.39v2.61h40.6v-5.21H0v2.6Z" fill="#15428C" />
+        <path d="M40.6,18.61h2.4v-5.22h-2.4V18.61ZM13.63,16v2.61h26.97v-5.22H13.63V16Z" fill="#15428C" />
+    </svg>
+);
+
 export const PlusSymbol = (props) => (
     <svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="25.7993" y1="2.18557e-08" x2="25.7993" y2="50.5986" stroke="white" />
-        <line x1="50.5986" y1="25.8015" x2="-4.37114e-08" y2="25.8015" stroke="white" />
+        <polygon
+            points="15,10 41,25.5 15,41"
+            stroke="white"
+            strokeLinejoin="round"
+        />
     </svg>
 );
 
 export const Comillas = ({ className = "" }) => (
-    <svg className={className} width="104" height="88" viewBox="0 0 104 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width="104" height="88" viewBox="0 0 104 88" fill="none" >
         <mask id="path-1-outside-1_1_3665" maskUnits="userSpaceOnUse" x="-0.575073" y="-0.13917" width="105" height="88" fill="black">
             <rect fill="white" x="-0.575073" y="-0.13917" width="105" height="88" />
             <path d="M71.0389 46.1978C62.3899 42.5708 56.2519 32.5268 56.2519 22.4828C56.2519 11.8808 65.7379 0.999842 79.1299 0.999843C92.5219 0.999844 102.845 12.1598 102.845 28.0628C102.845 48.1509 91.4059 66.2859 79.4089 82.1888C77.4559 84.9788 75.5029 86.3738 73.5499 86.3738L59.5999 86.3738C56.8099 86.3738 55.1359 84.1419 57.0889 80.5148C65.1799 66.2858 69.3649 57.9158 71.0389 46.1978ZM15.7969 46.1978C7.14793 42.5708 1.00993 32.5268 1.00993 22.4828C1.00993 11.8808 10.4959 0.999837 23.8879 0.999838C37.2799 0.999839 47.6029 12.1598 47.6029 28.0628C47.6029 48.1508 36.1639 66.2858 24.1669 82.1888C22.2139 84.9788 20.2609 86.3738 18.3079 86.3738L4.35792 86.3738C1.56792 86.3738 -0.10608 84.1418 1.84692 80.5148C9.93792 66.2858 14.1229 57.9158 15.7969 46.1978Z" />
@@ -25,7 +36,7 @@ export const Comillas = ({ className = "" }) => (
 );
 
 export const ChevronDown = ({ className = "" }) => (
-    <svg className={className} width="43" height="23" viewBox="0 0 43 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width="43" height="23" viewBox="0 0 43 23" fill="none" >
         <line y1="-0.5" x2="29.4169" y2="-0.5" transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 0 21.5078)" stroke="#164190" />
         <line y1="-0.5" x2="29.4169" y2="-0.5" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 41.6016 21.5078)" stroke="#164190" />
     </svg>

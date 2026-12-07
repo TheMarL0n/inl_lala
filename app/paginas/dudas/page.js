@@ -88,7 +88,7 @@ async function DudasContent({ searchParams }) {
     responseMenu,
     responseSociales,
   ] = await Promise.all([
-    fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer`),
+    fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=imagen_movil`),
     fetchAPI(`/dudas?populate[0]=imagen_principal&populate[1]=categoria`),
     fetchAPI(`/categoria-dudas?populate[0]=imagen_principal`),
     fetchAPI(`/item-menus`),
@@ -215,6 +215,7 @@ async function DudasContent({ searchParams }) {
         titulo={data?.titulo}
         subtitulo={data?.subtitulo}
         background={data?.imagen_principal}
+        background_movil={data?.imagen_movil}
         titulo_descripcion={data?.titulo_descripcion}
         descripcion={data?.descripcion}
       />

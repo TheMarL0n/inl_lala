@@ -100,7 +100,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="relative max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-[repeat(var(--total-cols),minmax(0,1fr))]"
+        className="relative max-w-7xl mx-auto grid grid-cols-3 sm:grid-cols-[repeat(var(--total-cols),minmax(0,1fr))]"
         style={{
           "--total-cols": categorias.length,
         }}
@@ -116,14 +116,13 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
               onClick={() => handleEtapaClick(item.id)}
               className="relative space-y-4 group cursor-pointer"
             >
-              {/* Elevamos solo la imagen en hover para mantener alineada la línea punteada inferior */}
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className="relative sm:min-h-57 min-h-45 sm:max-h-57 max-h-45 mx-2 overflow-hidden"
+                className="relative sm:min-h-57 min-h-30 sm:max-h-57 max-h-30 mx-2 overflow-hidden"
               >
                 <div
-                  className={`bg-[#164190] sm:bg-white absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${
+                  className={`bg-[#164190]/80 sm:bg-white absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${
                     isActive
                       ? "opacity-0"
                       : "opacity-100 group-hover:opacity-0"
@@ -158,7 +157,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
                 ></motion.div>
                 <div className="hidden sm:block absolute border-dashed border-2 border-[#164190] w-full top-3"></div>
                 <h3
-                  className={`uppercase text-[18px] leading-5 font-bold text-white sm:text-[#15428C] sm:text-center mt-4 ${
+                  className={`uppercase text-[14px] break-after-all w-25 sm:w-full sm:text-[18px] leading-5 font-bold text-white sm:text-[#15428C] sm:text-center mt-4 ${
                     isActive
                       ? "opacity-0 sm:opacity-100"
                       : "opacity-100 group-hover:opacity-0 sm:group-hover:opacity-100"
@@ -172,7 +171,7 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
         })}
       </motion.div>
 
-      <div className="max-w-7xl mx-auto mt-26">
+      <div className="max-w-7xl mx-auto mt-10 sm:mt-26">
         <AnimatePresence mode="wait">
           <motion.div
             key={categoriaSeleccionada ?? "all"}

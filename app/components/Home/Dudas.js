@@ -93,7 +93,7 @@ const Dudas = ({
         </p>
 
         {/* Formulario de Buscador */}
-        <form onSubmit={handleSearch} className="flex flex-col items-start gap-4 mt-12">
+        {/* <form onSubmit={handleSearch} className="flex flex-col items-start gap-4 mt-12">
           <input
             type="text"
             name="criteria"
@@ -108,7 +108,7 @@ const Dudas = ({
           <button type="submit" className={WhiteButton}>
             Buscar
           </button>
-        </form>
+        </form> */}
 
         {/* Resultados de la Búsqueda o Listado de Categorías por Defecto */}
         <div className="space-y-8 mt-26 max-w-[580px]">
@@ -122,9 +122,9 @@ const Dudas = ({
                 return (
                   <div
                     key={idx}
-                    className="border-b border-white pb-2 gap-8 grid grid-cols-1 sm:grid-cols-4"
+                    className="border-b border-white pb-2 gap-8 grid grid-cols-3 sm:grid-cols-4"
                   >
-                    <p className={`${parrafo_normal} text-white sm:col-span-3`}>
+                    <p className={`${parrafo_normal} text-white col-span-2 sm:col-span-3`}>
                       <strong>{categoriaAsociada?.titulo}</strong>
                       <br />
                       {duda.respuesta}
@@ -151,9 +151,9 @@ const Dudas = ({
             categorias_dudas.map((item, idx) => (
               <div
                 key={idx}
-                className="border-b border-white pb-2 gap-8 grid grid-cols-1 sm:grid-cols-4"
+                className="border-b border-white pb-2 gap-8 grid grid-cols-3 sm:grid-cols-4"
               >
-                <p className={`${parrafo_normal} text-white sm:col-span-3`}>
+                <p className={`${parrafo_normal} text-white col-span-2 sm:col-span-3`}>
                   <strong>{item.titulo}</strong>
                   <br />
                   {item.subtitulo}

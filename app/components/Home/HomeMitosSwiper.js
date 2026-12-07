@@ -152,7 +152,7 @@ const HomeMitosSwiper = ({ titulo_1, titulo_2, contenido, alternative, currentSl
                             realidad
                           </p>
                         ) : (
-                          <h4 className={`${encabezado_h4} bg-[#009638]`}>
+                          <h4 className={`${encabezado_h3} bg-[#009638]`}>
                             Lo que dice la ciencia
                           </h4>
                         )}

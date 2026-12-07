@@ -89,7 +89,7 @@ async function EtapasContent() {
     responseMenu,
     responseSociales,
   ] = await Promise.all([
-    fetchAPI(`/paginas?populate[0]=imagen_principal`),
+    fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_movil`),
     fetchAPI(`/etapas?populate[0]=imagen_principal&populate[1]=categoria`),
     fetchAPI(`/categorias-etapas?populate[0]=imagen_principal`),
     fetchAPI(`/item-menus`),
@@ -224,6 +224,7 @@ async function EtapasContent() {
         titulo={data?.titulo}
         subtitulo={data?.subtitulo}
         background={data?.imagen_principal}
+        background_movil={data?.imagen_movil}
         titulo_descripcion={data?.titulo_descripcion}
         descripcion={data?.descripcion}
       />

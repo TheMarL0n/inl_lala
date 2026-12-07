@@ -88,7 +88,7 @@ async function SobreContent() {
     responseEspacios,
   ] = await Promise.all([
     fetchAPI(
-      `/paginas?filters[slug][$eq]=${SLUG_STRAPI}&populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=pagina_somos&populate[3]=pagina_somos.introduccion_imagen_principal&populate[4]=pagina_somos.evolucion_imagen_principal&populate[5]=pagina_somos.pilares_imagen_principal&populate[6]=pagina_somos.colaboracion_imagen_principal`
+      `/paginas?filters[slug][$eq]=${SLUG_STRAPI}&populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=pagina_somos&populate[3]=pagina_somos.introduccion_imagen_principal&populate[4]=pagina_somos.evolucion_imagen_principal&populate[5]=pagina_somos.pilares_imagen_principal&populate[6]=pagina_somos.colaboracion_imagen_principal&populate[7]=imagen_movil`
     ),
     fetchAPI(`/miembros?populate[0]=imagen_principal`),
     fetchAPI(`/item-menus`),
@@ -189,6 +189,7 @@ async function SobreContent() {
           titulo={data?.titulo}
           subtitulo={data?.subtitulo}
           background={data?.imagen_principal}
+          background_movil={data?.imagen_movil}
           titulo_descripcion={data?.titulo_descripcion}
           descripcion={data?.descripcion}
         />

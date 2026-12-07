@@ -101,7 +101,7 @@ async function ProfesionalesContent() {
     responseColaboradores,
   ] = await Promise.all([
     fetchAPI(
-      `/paginas?populate[0]=imagen_principal&populate[1]=tema_destacado&populate[2]=imagen_footer&populate[3]=tema_destacado.imagen`
+      `/paginas?populate[0]=imagen_principal&populate[1]=tema_destacado&populate[2]=imagen_footer&populate[3]=tema_destacado.imagen&populate[4]=imagen_movil`
     ),
     fetchAPI(`/profesionales?populate[0]=imagen_principal&populate[1]=categoria`),
     fetchAPI(`/categoria-profesionales?populate[0]=imagen_principal`),
@@ -272,6 +272,7 @@ async function ProfesionalesContent() {
         titulo={data?.titulo}
         subtitulo={data?.subtitulo}
         background={data?.imagen_principal}
+        background_movil={data?.imagen_movil}
         titulo_descripcion={data?.titulo_descripcion}
         descripcion={data?.descripcion}
       />

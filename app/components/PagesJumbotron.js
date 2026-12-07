@@ -11,6 +11,7 @@ const PagesJumbotron = ({
   titulo,
   subtitulo,
   background,
+  background_movil,
   titulo_descripcion,
   descripcion,
   detalles,
@@ -93,6 +94,7 @@ const PagesJumbotron = ({
             suppressHydrationWarning
             className="absolute inset-0 w-full h-full -z-10 will-change-transform"
           >
+            {/*DESKTOP*/}
             <Image
               src={getStrapiMedia(background.url)}
               alt={
@@ -104,7 +106,21 @@ const PagesJumbotron = ({
               priority
               fetchPriority="high"
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-center hidden sm:block"
+            />
+            {/*MOBILE*/}
+            <Image
+              src={
+                background_movil?.url
+                  ? getStrapiMedia(background_movil.url)
+                  : getStrapiMedia(background.url)
+              }
+              alt="Fondo Instituto de Nutrición Lala"
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 600px"
+              className="object-cover object-right block sm:hidden"
             />
           </motion.div>
         ) : (

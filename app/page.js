@@ -56,7 +56,7 @@ export const metadata = {
 export default async function Home() {
   const [responseContenido, responseMitos, responseMenu, responseSociales, responseVideos] = await Promise.all(
     [
-      fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=pagina_inicio&populate[3]=pagina_inicio.imagen_sobre_inl&populate[4]=pagina_inicio.imagen_dudas&populate[5]=pagina_inicio.imagen_profesionales`),
+      fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_footer&populate[2]=imagen_movil&populate[3]=pagina_inicio&populate[4]=pagina_inicio.imagen_sobre_inl&populate[5]=pagina_inicio.imagen_dudas`),
       fetchAPI(`/mitos-y-realidades?populate[0]=imagen_principal`),
       fetchAPI(`/item-menus`),
       fetchAPI(`/redes-sociales`),
@@ -116,7 +116,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
       />
       <Header menuI_tems={menuItems} socialesI_tems={socialesItems}/>
-      <HomeJumbotron titulo={data.titulo} subtitulo={data.subtitulo} />
+      <HomeJumbotron background={data?.imagen_principal} background_movil={data?.imagen_movil} titulo={data.titulo} subtitulo={data.subtitulo} />
       <Nutricion titulo_1={data.pagina_inicio.titulo_sobre_inl_1} titulo_2={data.pagina_inicio.titulo_sobre_inl_2} contenido={data.pagina_inicio.contenido_sobre_inl} imagen_destacada={data.pagina_inicio.imagen_sobre_inl} />
       <Dudas titulo_1={data.pagina_inicio.titulo_dudas_1} titulo_2={data.pagina_inicio.titulo_dudas_2} contenido={data.pagina_inicio.contenido_dudas} imagen_destacada={data.pagina_inicio.imagen_dudas} />
       <br /><br />

@@ -7,6 +7,7 @@ const contactoPayloadSchema = z.object({
     apellido: z.string().trim().min(2).max(100),
     telefono: z.string().trim().min(7).max(25).regex(/^[+\d\s()-]+$/),
     empresa: z.string().trim().min(2).max(150),
+    mensaje: z.string().trim().min(2).max(1500),
     tipo: z.string().trim().max(50).optional(),
 });
 
@@ -17,6 +18,10 @@ function escapeHtml(value = "") {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function formatHtmlParagraphs(value = "") {
+    return escapeHtml(value).replace(/\r?\n/g, "<br />");
 }
 
 function stripLineBreaks(value = "") {
@@ -41,7 +46,7 @@ export async function POST(request) {
         }
 
         const rawBody = await request.text();
-        if (rawBody.length > 10_000) {
+        if (rawBody.length > 15_000) {
             return NextResponse.json(
                 { error: "Solicitud demasiado grande." },
                 { status: 413 }
@@ -66,12 +71,13 @@ export async function POST(request) {
             );
         }
 
-        const { nombre, apellido, telefono, empresa, tipo } = parsed.data;
+        const { nombre, apellido, telefono, empresa, mensaje, tipo } = parsed.data;
 
         const safeNombre = escapeHtml(nombre);
         const safeApellido = escapeHtml(apellido);
         const safeTelefono = escapeHtml(telefono);
         const safeEmpresa = escapeHtml(empresa);
+        const safeMensaje = formatHtmlParagraphs(mensaje);
         const safeTipo = escapeHtml(tipo || "contacto");
         const safeSubjectEmpresa = stripLineBreaks(empresa);
 
@@ -96,7 +102,8 @@ export async function POST(request) {
                 `Tipo: ${tipo || "contacto"}`,
                 `Nombre: ${nombre} ${apellido}`,
                 `Teléfono: ${telefono}`,
-                `Empresa: ${empresa}`,
+                `Institución: ${empresa}`,
+                `Mensaje:\n${mensaje}`,
             ].join("\n"),
             html: `
                 <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
@@ -104,7 +111,8 @@ export async function POST(request) {
                     <p><strong>Origen:</strong> ${safeTipo}</p>
                     <p><strong>Nombre:</strong> ${safeNombre} ${safeApellido}</p>
                     <p><strong>Teléfono:</strong> ${safeTelefono}</p>
-                    <p><strong>Empresa:</strong> ${safeEmpresa}</p>
+                    <p><strong>Institución:</strong> ${safeEmpresa}</p>
+                    <p><strong>Mensaje:</strong><br />${safeMensaje}</p>
                 </div>
             `,
         });

@@ -96,7 +96,7 @@ export async function generateMetadata() {
 async function MitosContent() {
   const [responseContenido, responseMitos, responseMenu, responseSociales] =
     await Promise.all([
-      fetchAPI(`/paginas?populate[0]=imagen_principal`),
+      fetchAPI(`/paginas?populate[0]=imagen_principal&populate[1]=imagen_movil`),
       fetchAPI(`/mitos-y-realidades?populate[0]=imagen_principal`),
       fetchAPI(`/item-menus`),
       fetchAPI(`/redes-sociales`),
@@ -210,6 +210,7 @@ async function MitosContent() {
         titulo={data?.titulo}
         subtitulo={data?.subtitulo}
         background={data?.imagen_principal}
+        background_movil={data?.imagen_movil}
         titulo_descripcion={data?.titulo_descripcion}
         descripcion={data?.descripcion}
       />

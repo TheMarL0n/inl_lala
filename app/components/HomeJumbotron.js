@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
+import { getStrapiMedia } from "../lib/strapi-media";
 
 const splitTitulo = (texto = "") => {
   if (typeof texto !== "string") return { inicio: "", ultima: "" };
@@ -16,7 +17,7 @@ const splitTitulo = (texto = "") => {
   };
 };
 
-const HomeJumbotron = ({ titulo, subtitulo }) => {
+const HomeJumbotron = ({ background, background_movil, titulo, subtitulo }) => {
   const [hasLoaderFinished, setHasLoaderFinished] = useState(false);
   const sectionRef = useRef(null);
 
@@ -76,7 +77,11 @@ const HomeJumbotron = ({ titulo, subtitulo }) => {
           className="absolute block sm:hidden w-full h-full will-change-transform"
         >
           <Image
-            src="/images/home_pilares_bkg_mobile.png"
+            src={
+              background_movil?.url
+                ? getStrapiMedia(background_movil.url) || "/images/home_pilares_bkg.png"
+                : "/images/home_pilares_bkg_mobile.png"
+            }
             alt="Fondo Instituto de Nutrición Lala"
             fill
             priority
@@ -86,7 +91,6 @@ const HomeJumbotron = ({ titulo, subtitulo }) => {
           />
         </motion.div>
 
-        {/* Plano 1: Fondo principal (desktop) */}
         {/* Plano 1: Fondo principal (desktop) */}
         <motion.div
           initial={{ opacity: 0, scale: 1.08 }}
@@ -107,7 +111,11 @@ const HomeJumbotron = ({ titulo, subtitulo }) => {
             className="relative w-full h-full will-change-transform"
           >
             <Image
-              src="/images/home_pilares_bkg.png"
+              src={
+                background?.url
+                  ? getStrapiMedia(background.url) || "/images/home_pilares_bkg.png"
+                  : "/images/home_pilares_bkg.png"
+              }
               alt="Fondo Instituto de Nutrición Lala"
               fill
               priority

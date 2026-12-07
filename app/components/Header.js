@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import {
     XMarkIcon,
 } from '@heroicons/react/24/outline'
-import { MenuBarIcon } from '../utils/SVG_Icons'
+import { MenuBarIcon, MenuBarIconSmall } from '../utils/SVG_Icons'
 import SearchForm from './SearchForm'
 import { motion, AnimatePresence } from 'framer-motion'
 import CustomLink from './Auxiliares/CustomLinks'
@@ -74,10 +74,18 @@ export default function Header({ menuI_tems = [], socialesI_tems = [] }) {
                     <button
                         type="button"
                         onClick={() => setMobileMenuOpen(true)}
-                        className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 cursor-pointer"
+                        className="-m-2.5 hidden! sm:inline-flex! items-center justify-center rounded-md p-2.5 cursor-pointer"
                     >
                         <span className="sr-only">Open main menu</span>
                         <MenuBarIcon className="w-auto h-full!" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setMobileMenuOpen(true)}
+                        className="-m-2.5 sm:hidden! inline-flex! items-center justify-center rounded-md p-2.5 cursor-pointer"
+                    >
+                        <span className="sr-only">Open main menu</span>
+                        <MenuBarIconSmall className="w-auto h-full!" />
                     </button>
                 </div>
             </nav>

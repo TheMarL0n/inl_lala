@@ -22,8 +22,13 @@ const contactoSchema = z.object({
     empresa: z
         .string()
         .trim()
-        .min(2, "La empresa es obligatoria")
+        .min(2, "La institución es obligatoria")
         .max(150, "Máximo 150 caracteres"),
+    mensaje: z
+        .string()
+        .trim()
+        .min(2, "El mensaje es obligatorio")
+        .max(1500, "Máximo 1500 caracteres"),
 });
 
 export async function sendContacto(prevState, formData) {
@@ -32,6 +37,7 @@ export async function sendContacto(prevState, formData) {
         apellido: String(formData.get("apellido") ?? ""),
         telefono: String(formData.get("telefono") ?? ""),
         empresa: String(formData.get("empresa") ?? ""),
+        mensaje: String(formData.get("mensaje") ?? ""),
     };
 
     const parsed = contactoSchema.safeParse(rawData);
@@ -64,7 +70,8 @@ export async function sendContacto(prevState, formData) {
                     nombre: "",
                     apellido: "",
                     telefono: "",
-                    empresa: "No se pudo enviar tu solicitud. Intenta de nuevo.",
+                    empresa: "",
+                    mensaje: "No se pudo enviar tu solicitud. Intenta de nuevo.",
                 },
             };
         }
@@ -77,6 +84,7 @@ export async function sendContacto(prevState, formData) {
                 apellido: "",
                 telefono: "",
                 empresa: "",
+                mensaje: "",
             },
         };
     } catch {
@@ -87,7 +95,8 @@ export async function sendContacto(prevState, formData) {
                 nombre: "",
                 apellido: "",
                 telefono: "",
-                empresa: "Ocurrió un error de conexión al enviar.",
+                empresa: "",
+                mensaje: "Ocurrió un error de conexión al enviar.",
             },
         };
     }
