@@ -115,15 +115,16 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
       />
-      <Header menuI_tems={menuItems} socialesI_tems={socialesItems}/>
+      <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <HomeJumbotron background={data?.imagen_principal} background_movil={data?.imagen_movil} titulo={data.titulo} subtitulo={data.subtitulo} />
       <Nutricion titulo_1={data.pagina_inicio.titulo_sobre_inl_1} titulo_2={data.pagina_inicio.titulo_sobre_inl_2} contenido={data.pagina_inicio.contenido_sobre_inl} imagen_destacada={data.pagina_inicio.imagen_sobre_inl} />
       <Dudas titulo_1={data.pagina_inicio.titulo_dudas_1} titulo_2={data.pagina_inicio.titulo_dudas_2} contenido={data.pagina_inicio.contenido_dudas} imagen_destacada={data.pagina_inicio.imagen_dudas} />
-      <br /><br />
-
       {
         allVideos.length > 0 ?
-          <Aprende titulo_video={data.pagina_inicio.titulo_videos} videos_aprende={allVideos} />
+          <>
+            <br /><br />
+            <Aprende titulo_video={data.pagina_inicio.titulo_videos} videos_aprende={allVideos} />
+          </>
           :
           ""
       }

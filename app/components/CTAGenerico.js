@@ -1,10 +1,15 @@
 import { BlueButton, encabezado_h2, parrafo_normal } from "../utils/CSS_clases";
 import CustomLink from "./Auxiliares/CustomLinks";
 
-const CTAGenerico = ({ array, parent }) => {
+const CTAGenerico = ({ notExplorer, array, parent }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <h2 className={`${encabezado_h2} text-[#15428C]! text-[40px]! m-0!`}>Sigue explorando</h2>
+      {
+        notExplorer ?
+        ""
+        :
+        <h2 className={`${encabezado_h2} text-[#15428C]! text-[40px]! m-0!`}>Sigue explorando</h2>
+      }
       {array.map((item, idx) => (
               <div
                 key={idx}

@@ -106,7 +106,6 @@ const TemaDestacado = ({
             >
               <a
                 href={`${enlace_tema_destacado}`}
-                target="_blank"
                 rel="noopener noreferrer"
                 className={`${BlueButton} w-fit`}
               >
