@@ -8,18 +8,27 @@ export default async function SearchPage({ searchParams }) {
   // 1. Llamamos a ambas APIs en paralelo de forma segura
   let mitos = [];
   let etapas = [];
+  let nutricion = [];
+  let dudas = [];
+  let profesionales = [];
   let menuItems = [];
   let socialesItems = [];
 
   try {
-    const [responseMitos, responseEtapas, responseMenu, responseSociales] = await Promise.all([
+    const [responseMitos, responseEtapas, responseNutricion, responseDudas, responseProfesionales, responseMenu, responseSociales] = await Promise.all([
       fetchAPI(`/mitos-y-realidades?populate[0]=imagen_principal`),
       fetchAPI(`/etapas?populate[0]=imagen_principal`),
+      fetchAPI(`/nutriciones?populate[0]=imagen_principal`),
+      fetchAPI(`/dudas?populate[0]=imagen_principal`),
+      fetchAPI(`/profesionales?populate[0]=imagen_principal`),
       fetchAPI(`/item-menus`),
       fetchAPI(`/redes-sociales`),
     ]);
     mitos = responseMitos?.data || [];
     etapas = responseEtapas?.data || [];
+    nutricion = responseNutricion?.data || [];
+    dudas = responseDudas?.data || [];
+    profesionales = responseProfesionales?.data || [];
     menuItems = responseMenu?.data || [];
    socialesItems = responseSociales?.data || [];
   } catch (error) {
@@ -57,7 +66,49 @@ export default async function SearchPage({ searchParams }) {
     };
   });
 
-  const allArticles = [...formattedMitos, ...formattedEtapas];
+  const formattedNutricion = nutricion.map((item) => {
+    const imgUrl = item.imagen_principal?.url;
+    const fullImageUrl = imgUrl ? (imgUrl.startsWith("http") ? imgUrl : `${STRAPI_URL}${imgUrl}`) : "/images/home_bkg.png";
+
+    return {
+      id: `nutricion-${item.id}`,
+      slug: `nutricion/${item.slug || item.id}`,
+      title: item.titulo || item.title || "Sin título",
+      summary: item.resumen || item.descripcion || "",
+      category: "Nutricion",
+      image: fullImageUrl,
+    };
+  });
+
+  const formattedDudas = dudas.map((item) => {
+    const imgUrl = item.imagen_principal?.url;
+    const fullImageUrl = imgUrl ? (imgUrl.startsWith("http") ? imgUrl : `${STRAPI_URL}${imgUrl}`) : "/images/home_bkg.png";
+
+    return {
+      id: `dudas-${item.id}`,
+      slug: `dudas/${item.slug || item.id}`,
+      title: item.titulo || item.title || "Sin título",
+      summary: item.resumen || item.descripcion || "",
+      category: "Dudas",
+      image: fullImageUrl,
+    };
+  });
+
+  const formattedProfesionales = profesionales.map((item) => {
+    const imgUrl = item.imagen_principal?.url;
+    const fullImageUrl = imgUrl ? (imgUrl.startsWith("http") ? imgUrl : `${STRAPI_URL}${imgUrl}`) : "/images/home_bkg.png";
+
+    return {
+      id: `profesionales-${item.id}`,
+      slug: `profesionales/${item.slug || item.id}`,
+      title: item.titulo || item.title || "Sin título",
+      summary: item.resumen || item.descripcion || "",
+      category: "Profesionales",
+      image: fullImageUrl,
+    };
+  });
+
+  const allArticles = [...formattedMitos, ...formattedEtapas, ...formattedNutricion, ...formattedDudas, ...formattedProfesionales];
 
   const resolvedParams = await searchParams;
   const criteria = resolvedParams?.criteria || "";
@@ -155,7 +206,7 @@ export default async function SearchPage({ searchParams }) {
               <div className="p-6 flex flex-col flex-grow justify-between">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2 hover:text-[#15428C] transition-colors">
-                    <Link href={`/${article.slug}`}>
+                    <Link href={`/paginas/${article.slug}`}>
                       {article.title}
                     </Link>
                   </h2>
@@ -165,7 +216,7 @@ export default async function SearchPage({ searchParams }) {
                 </div>
 
                 <Link
-                  href={`/${article.slug}`}
+                  href={`/paginas/${article.slug}`}
                   className="text-[#15428C] font-semibold text-sm inline-flex items-center gap-1 hover:underline mt-auto"
                 >
                   Leer artículo <span>→</span>
