@@ -247,11 +247,11 @@ async function SobreContent() {
 
           {espaciosItems.length > 0 && <SeccionEspacios contenido={espaciosItems} />}
 
-          <FormContacto
+          {/* <FormContacto
             imagen_footer={data?.imagen_footer}
             contenido={data?.contenido_contacto}
             titulo_linea_1={"vinculación y"}
-          />
+          /> */}
         </div>
       </main>
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />

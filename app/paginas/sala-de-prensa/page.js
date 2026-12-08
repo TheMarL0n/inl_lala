@@ -169,7 +169,7 @@ async function PrensaContent() {
       {/* <NotasList />
       <RecursosList />
       <EventosList /> */}
-      <FormContacto imagen_footer={data?.imagen_footer} />
+      {/* <FormContacto imagen_footer={data?.imagen_footer} /> */}
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );
