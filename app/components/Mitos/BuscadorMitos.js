@@ -32,24 +32,24 @@ const BuscadorMitos = ({ themes = [] }) => {
     criterio.trim() === ""
       ? []
       : themes.filter((item) => {
-          const textoMito = normalizarTexto(item.mito || "");
-          const textoRealidad = normalizarTexto(item.realidad || "");
+        const textoMito = normalizarTexto(item.mito || "");
+        const textoRealidad = normalizarTexto(item.realidad || "");
 
-          // 1. Normalizamos la búsqueda y la separamos en palabras (tokens)
-          const palabrasBusqueda = normalizarTexto(criterio)
-            .split(/\s+/)
-            .filter((palabra) => palabra.length > 2); // Ignoramos palabras muy cortas (ej: "de", "la", "da")
+        // 1. Normalizamos la búsqueda y la separamos en palabras (tokens)
+        const palabrasBusqueda = normalizarTexto(criterio)
+          .split(/\s+/)
+          .filter((palabra) => palabra.length > 2); // Ignoramos palabras muy cortas (ej: "de", "la", "da")
 
-          if (palabrasBusqueda.length === 0) return false;
+        if (palabrasBusqueda.length === 0) return false;
 
-          // 2. Verificamos si al menos las palabras clave principales (como "leche" y "cancer") coinciden
-          // Puedes usar .every() si quieres que todas coincidan, o .some() si con una basta.
-          // Usar .some() permite que si buscan "cancer", encuentre el artículo.
-          return palabrasBusqueda.some(
-            (palabra) =>
-              textoMito.includes(palabra) || textoRealidad.includes(palabra),
-          );
-        });
+        // 2. Verificamos si al menos las palabras clave principales (como "leche" y "cancer") coinciden
+        // Puedes usar .every() si quieres que todas coincidan, o .some() si con una basta.
+        // Usar .some() permite que si buscan "cancer", encuentre el artículo.
+        return palabrasBusqueda.some(
+          (palabra) =>
+            textoMito.includes(palabra) || textoRealidad.includes(palabra),
+        );
+      });
 
   return (
     <section className="px-4 py-10">
@@ -61,9 +61,7 @@ const BuscadorMitos = ({ themes = [] }) => {
           <p
             className={`${parrafo_normal} text-[#15428C] text-[30px]! leading-8!`}
           >
-            Déjanos tu pregunta sobre nutrición y lácteos. Revisaremos las dudas
-            más frecuentes para responder las dudas más frecuentes con
-            información clara y basada en evidencia.
+            Déjanos tu pregunta sobre nutrición y lácteos. Responderemos las más frecuentes con información clara y basada en evidencia científica.
           </p>
         </div>
 
