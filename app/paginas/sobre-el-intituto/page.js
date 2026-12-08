@@ -14,6 +14,7 @@ import SomosSwiper from "@/app/components/Swipers/SomosSwiper";
 import SeccionColaboracion from "@/app/components/Sobre/SeccionColaboracion";
 import SeccionEspacios from "@/app/components/Sobre/SeccionEspacios";
 import FormContacto from "@/app/components/FormContacto";
+import SeccionColaboradores from "@/app/components/Sobre/SeccionColaboradores";
 
 export const dynamic = "force-dynamic";
 
@@ -241,6 +242,8 @@ async function SobreContent() {
               imagen_principal={somos.colaboracion_imagen_principal}
             />
           )}
+
+          {menuMiembros.length > 0 && <SeccionColaboradores contenido={menuMiembros} />}
 
           {espaciosItems.length > 0 && <SeccionEspacios contenido={espaciosItems} />}
 

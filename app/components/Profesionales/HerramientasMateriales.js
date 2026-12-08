@@ -70,6 +70,13 @@ const itemVariants = {
   },
 };
 
+const getTituloElemento = (item) => {
+  const combinado = `${item?.titulo_linea_1 || ""} ${item?.titulo_linea_2 || ""}`
+    .replace(/\s+/g, " ")
+    .trim();
+  return combinado || item?.titulo || "";
+};
+
 const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
   const searchParams = useSearchParams();
   const catUrl = searchParams.get("cat");
@@ -106,7 +113,7 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
   };
 
   const elementosFiltradas = categoriaSeleccionada
-    ? elementos.filter((duda) => duda.categoria.id === categoriaSeleccionada)
+    ? elementos.filter((duda) => duda.categoria?.id === categoriaSeleccionada)
     : elementos;
 
   return (
@@ -155,11 +162,10 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
             >
               <div className="relative min-h-40 sm:min-h-60 overflow-hidden">
                 <div
-                  className={`bg-[#15428C]/70 absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${
-                    isActive
+                  className={`bg-[#15428C]/70 absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${isActive
                       ? "opacity-0"
                       : "opacity-0 sm:opacity-100 group-hover:opacity-0"
-                  }`}
+                    }`}
                 ></div>
                 {mediaUrl && (
                   <Image
@@ -196,34 +202,118 @@ const HerramientasMateriales = ({ elementos, herramientas_materiales }) => {
             {elementosFiltradas.length > 0 ? (
               [...elementosFiltradas]
                 .sort((a, b) => b.id - a.id)
-                .map((item, idx) => (
-                  <motion.article
-                    key={item.id || idx}
-                    variants={itemVariants}
-                    className="border-b border-[#164190] pb-8 gap-4 grid grid-cols-3 sm:grid-cols-4 items-center"
-                  >
-                    <div className="col-span-2 sm:col-span-3">
-                      <h3>
-                        <CustomLink
-                          href={`/paginas/profesionales/${item.slug}`}
-                          className={`${parrafo_normal} text-[#164190] font-bold hover:opacity-80 transition-opacity`}
-                        >
-                          {item.titulo_linea_1} {item.titulo_linea_2}
-                        </CustomLink>
-                      </h3>
-                      <p className={`${parrafo_normal} text-[#164190]`}>
-                        {item.descripcion}
-                      </p>
-                    </div>
-                    <CustomLink
-                      href={`/paginas/profesionales/${item.slug}`}
-                      className={`${BlueButton} w-fit ml-auto`}
+                .map((item, idx) => {
+                  const titulo = getTituloElemento(item);
+                  const docs = Array.isArray(item.documentos)
+                    ? item.documentos.filter((d) => d?.url)
+                    : [];
+                  const tieneSlug = Boolean(item.slug);
+
+                  return (
+                    <motion.article
+                      key={item.id || idx}
+                      variants={itemVariants}
+                      className="border-b border-[#164190] pb-8 gap-4 grid grid-cols-1 items-center"
                     >
-                      Ver más
-                      <span className="sr-only">{item.descripcion}</span>
-                    </CustomLink>
-                  </motion.article>
-                ))
+                      <div className="space-y-2">
+                        <h3>
+                          {tieneSlug ? (
+                            <CustomLink
+                              href={`/paginas/profesionales/${item.slug}`}
+                              className={`${parrafo_normal} text-[#164190] font-bold hover:opacity-80 transition-opacity`}
+                            >
+                              {titulo}
+                            </CustomLink>
+                          ) : (
+                            <span
+                              className={`${parrafo_normal} text-[#164190] font-bold block`}
+                            >
+                              {titulo}
+                            </span>
+                          )}
+                        </h3>
+
+                        {docs.length > 0 && !tieneSlug ? (
+                          <div className="sm:col-span-4 space-y-3 pt-2">
+                            {docs.map((doc, dIdx) => {
+                              const fileUrl = getStrapiMedia(doc.url);
+                              if (!fileUrl) return null;
+
+                              const labelDoc = doc.name || `Documento ${dIdx + 1}`;
+
+                              return (
+                                <div
+                                  key={doc.id || dIdx}
+                                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#164190]/20 pt-3"
+                                >
+                                  <a
+                                    href={fileUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-sm sm:text-base font-semibold text-[#164190] underline hover:opacity-80 transition-opacity break-all"
+                                  >
+                                    {labelDoc}
+                                  </a>
+
+                                  <a
+                                    href={fileUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`${BlueButton} w-fit shrink-0`}
+                                  >
+                                    Descargar
+                                    <span className="sr-only">{labelDoc}</span>
+                                  </a>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <>
+                            <div className="sm:col-span-3 space-y-2">
+                              <h3>
+                                {tieneSlug ? (
+                                  <CustomLink
+                                    href={`/paginas/profesionales/${item.slug}`}
+                                    className={`${parrafo_normal} text-[#164190] font-bold hover:opacity-80 transition-opacity`}
+                                  >
+                                    {titulo}
+                                  </CustomLink>
+                                ) : (
+                                  <span
+                                    className={`${parrafo_normal} text-[#164190] font-bold block`}
+                                  >
+                                    {titulo}
+                                  </span>
+                                )}
+                              </h3>
+
+                              {item.descripcion && (
+                                <p className={`${parrafo_normal} text-[#164190]`}>
+                                  {item.descripcion}
+                                </p>
+                              )}
+                            </div>
+
+                            {tieneSlug && (
+                              <div className="sm:ml-auto w-fit">
+                                <CustomLink
+                                  href={`/paginas/profesionales/${item.slug}`}
+                                  className={`${BlueButton} w-fit`}
+                                >
+                                  Ver más
+                                  <span className="sr-only">{item.descripcion || titulo}</span>
+                                </CustomLink>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+
+
+                    </motion.article>
+                  );
+                })
             ) : (
               <motion.p
                 variants={itemVariants}

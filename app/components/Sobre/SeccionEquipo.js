@@ -111,9 +111,6 @@ const SeccionEquipo = ({ contenido }) => {
   const equipoPrincipal = contenidoOrdenado.filter(
     (item) => !esColaborador(item?.puesto)
   );
-  const colaboradores = contenidoOrdenado.filter((item) =>
-    esColaborador(item?.puesto)
-  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -145,42 +142,6 @@ const SeccionEquipo = ({ contenido }) => {
         {equipoPrincipal.map((item, idx) => (
           <MiembroItem key={item?.id ?? `equipo-${idx}`} item={item} idx={idx} />
         ))}
-
-        {colaboradores.length > 0 && (
-          <>
-            <div className="w-full sm:w-5xl mx-auto pt-20 px-4 sm:px-0">
-              <h2>
-                <motion.span
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.55, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h3} text-white bg-[#164190] text-[36px]!`}
-                >
-                  Nuestros profesionales
-                </motion.span>
-                <br />
-                <motion.span
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT }}
-                  className={`inline-block ${encabezado_h3} ml-6 sm:ml-20 text-white bg-[#164190] leading-16! text-[50px]!`}
-                >
-                  de la salud
-                </motion.span>
-              </h2>
-            </div>
-
-            {colaboradores.map((item, idx) => (
-              <MiembroItem
-                key={item?.id ?? `colaborador-${idx}`}
-                item={item}
-                idx={idx}
-              />
-            ))}
-          </>
-        )}
       </>
     </MotionConfig>
   );

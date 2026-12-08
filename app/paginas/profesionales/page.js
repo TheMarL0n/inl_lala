@@ -103,7 +103,7 @@ async function ProfesionalesContent() {
     fetchAPI(
       `/paginas?populate[0]=imagen_principal&populate[1]=tema_destacado&populate[2]=imagen_footer&populate[3]=tema_destacado.imagen&populate[4]=imagen_movil`
     ),
-    fetchAPI(`/profesionales?populate[0]=imagen_principal&populate[1]=categoria`),
+    fetchAPI(`/herramienta-materiales?populate[0]=documentos&populate[1]=categoria`),
     fetchAPI(`/categoria-profesionales?populate[0]=imagen_principal`),
     fetchAPI(`/item-menus`),
     fetchAPI(`/redes-sociales`),
@@ -289,6 +289,8 @@ async function ProfesionalesContent() {
         elementos={allElementosFromStrapi}
         herramientas_materiales={allProfesionalesFromStrapi}
       />
+
+      {console.log(allElementosFromStrapi)}
 
       {allVideos.length > 0 && (
         <Aprende fromPage={true} videos_aprende={allVideos} />
