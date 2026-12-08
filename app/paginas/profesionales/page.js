@@ -300,7 +300,7 @@ async function ProfesionalesContent() {
         <AlianzasColaboraciones colaboradores={allColaboradores} />
       )}
 
-      <FormContacto imagen_footer={data?.imagen_footer} />
+      {/* <FormContacto imagen_footer={data?.imagen_footer} /> */}
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />
     </>
   );
