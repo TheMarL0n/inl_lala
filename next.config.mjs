@@ -29,7 +29,6 @@ const permissionsPolicy = [
   "magnetometer=()",
   "gyroscope=()",
   "accelerometer=()",
-  "browsing-topics=()",
 ].join(", ");
 
 const nextConfig = {
