@@ -6,10 +6,11 @@ import { fetchAPI } from "@/app/lib/strapi";
 import Skeleton from "@/app/components/Skeleton";
 import { getStrapiMedia } from "@/app/lib/strapi-media";
 import CTAGenerico from "@/app/components/CTAGenerico";
+import JsonLdScript from "@/app/components/JsonLdScript";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://institutolala.com.mx";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.institutolala.com.mx";
 const PAGE_SLUG = "reciente-en-nutricion";
 const PAGE_PATH = `/paginas/${PAGE_SLUG}`;
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
@@ -151,10 +152,7 @@ async function RecienteEnNutricionContent() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLdScript data={jsonLd} />
 
             <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
             <PagesJumbotron

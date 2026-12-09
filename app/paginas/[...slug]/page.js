@@ -8,7 +8,7 @@ import Skeleton from "@/app/components/Skeleton";
 export const dynamic = "force-dynamic";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://institutolala.com.mx";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.institutolala.com.mx";
 
 async function getPaginaPorSlug(slugPath) {
   const response = await fetchAPI(

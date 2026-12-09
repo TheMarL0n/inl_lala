@@ -14,6 +14,6 @@ export default function robots() {
         allow: '/',
       },
     ],
-    sitemap: 'https://www.institutolala.com.mx/sitemap.xml',
+    sitemap: 'https://www.institutolala.com.mxsitemap.xml',
   }
 }

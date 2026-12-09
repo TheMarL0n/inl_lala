@@ -8,6 +8,7 @@ import Preguntas from "./components/Home/Preguntas";
 import Profesionales from "./components/Home/Profesionales";
 import HomeJumbotron from "./components/HomeJumbotron";
 import { fetchAPI } from "@/app/lib/strapi";
+import JsonLdScript from "./components/JsonLdScript";
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +29,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.institutolala.com.mx/og-home.png",
+        url: "https://www.institutolala.com.mxog-home.png",
         width: 1200,
         height: 630,
         alt: "Instituto de Nutrición Lala",
@@ -81,12 +82,12 @@ export default async function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalOrganization",
-    "@id": "https://www.institutolala.com.mx/#organization",
+    "@id": "https://www.institutolala.com.mx#organization",
     name: "Instituto de Nutrición Lala",
     url: "https://www.institutolala.com.mx",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.institutolala.com.mx/logo.svg",
+      url: "https://www.institutolala.com.mxlogo.svg",
     },
     description: "Lo que comes importa, entenderlo también.",
     areaServed: {
@@ -107,14 +108,9 @@ export default async function Home() {
     ...(socialUrls.length > 0 ? { sameAs: Array.from(new Set(socialUrls)) } : {}),
   };
 
-  const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
-
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd }}
-      />
+      <JsonLdScript data={jsonLd} />
       <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <HomeJumbotron background={data?.imagen_principal} background_movil={data?.imagen_movil} titulo={data.titulo} subtitulo={data.subtitulo} />
       <Nutricion titulo_1={data.pagina_inicio.titulo_sobre_inl_1} titulo_2={data.pagina_inicio.titulo_sobre_inl_2} contenido={data.pagina_inicio.contenido_sobre_inl} imagen_destacada={data.pagina_inicio.imagen_sobre_inl} />

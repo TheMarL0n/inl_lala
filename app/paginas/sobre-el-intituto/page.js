@@ -15,10 +15,11 @@ import SeccionColaboracion from "@/app/components/Sobre/SeccionColaboracion";
 import SeccionEspacios from "@/app/components/Sobre/SeccionEspacios";
 import FormContacto from "@/app/components/FormContacto";
 import SeccionColaboradores from "@/app/components/Sobre/SeccionColaboradores";
+import JsonLdScript from "@/app/components/JsonLdScript";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://institutolala.com.mx";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.institutolala.com.mx";
 // ⚠️ Ajusta esta ruta al path real de la página en Next.js
 const PAGE_PATH = "/paginas/sobre-el-instituto"; 
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
@@ -179,10 +180,7 @@ async function SobreContent() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLdScript data={jsonLd} />
 
       <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <main>
@@ -247,11 +245,11 @@ async function SobreContent() {
 
           {espaciosItems.length > 0 && <SeccionEspacios contenido={espaciosItems} />}
 
-          {/* <FormContacto
+          <FormContacto
             imagen_footer={data?.imagen_footer}
             contenido={data?.contenido_contacto}
             titulo_linea_1={"vinculación y"}
-          /> */}
+          />
         </div>
       </main>
       <Footer menuI_tems={menuItems} socialesI_tems={socialesItems} />

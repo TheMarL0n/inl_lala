@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { BlueButton, encabezado_h3 } from "../utils/CSS_clases";
-import { sendContacto } from "@/app/utils/actions"; // Ajusta al nombre/ruta de tu Server Action
+import { sendContacto } from "@/app/utils/actions";
 import { getStrapiMedia } from "../lib/strapi-media";
 import ReactMarkdown from "react-markdown";
 
@@ -57,16 +57,9 @@ const feedbackVariants = {
   },
 };
 
-const emptyForm = {
-  nombre: "",
-  apellido: "",
-  telefono: "",
-  empresa: "",
-  mensaje: "",
-};
-
 const initialState = {
   success: "",
+  error: "",
   timestamp: null,
   errors: {
     nombre: "",
@@ -88,20 +81,11 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
   const yParallax = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
   const [state, formAction] = useActionState(sendContacto, initialState);
-  const [formData, setFormData] = useState(emptyForm);
-  const [handledSuccessKey, setHandledSuccessKey] = useState(null);
+  const [mensajeCount, setMensajeCount] = useState(0);
 
-  const successKey = state?.success ? (state.timestamp ?? state.success) : null;
-
-  if (successKey && successKey !== handledSuccessKey) {
-    setHandledSuccessKey(successKey);
-    setFormData(emptyForm);
-  }
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const formKey = state?.success
+    ? `contact-form-reset-${state.timestamp || "ok"}`
+    : "contact-form-active";
 
   const getError = (field) => {
     const err = state?.errors?.[field];
@@ -160,7 +144,9 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
         </motion.h2>
 
         <motion.form
+          key={formKey}
           action={formAction}
+          onSubmit={() => setMensajeCount(0)}
           noValidate
           variants={formVariants}
           initial="hidden"
@@ -182,8 +168,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 type="text"
                 id="nombre"
                 name="nombre"
-                value={formData.nombre}
-                onChange={handleChange}
+                defaultValue=""
                 maxLength={100}
                 autoComplete="given-name"
                 placeholder="Nombre"
@@ -210,8 +195,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 type="text"
                 id="apellido"
                 name="apellido"
-                value={formData.apellido}
-                onChange={handleChange}
+                defaultValue=""
                 maxLength={100}
                 autoComplete="family-name"
                 placeholder="Apellido"
@@ -238,8 +222,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 type="tel"
                 id="telefono"
                 name="telefono"
-                value={formData.telefono}
-                onChange={handleChange}
+                defaultValue=""
                 maxLength={25}
                 autoComplete="tel"
                 placeholder="Teléfono"
@@ -266,8 +249,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 type="text"
                 id="empresa"
                 name="empresa"
-                value={formData.empresa}
-                onChange={handleChange}
+                defaultValue=""
                 maxLength={150}
                 autoComplete="organization"
                 placeholder="Institución"
@@ -297,8 +279,8 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                 id="mensaje"
                 name="mensaje"
                 rows={4}
-                value={formData.mensaje}
-                onChange={handleChange}
+                defaultValue=""
+                onChange={(e) => setMensajeCount(e.target.value.length)}
                 maxLength={1500}
                 placeholder="Mensaje"
                 className="border-b border-b-white placeholder:text-white text-[20px] text-white bg-transparent outline-none resize-y"
@@ -321,7 +303,7 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
                   </AnimatePresence>
                 </div>
                 <span className="text-white/80 text-xs shrink-0">
-                  {formData.mensaje.length}/1500
+                  {mensajeCount}/1500
                 </span>
               </div>
             </motion.div>
@@ -332,9 +314,11 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2"
           >
             <p className="text-white/90 text-sm">
-              <span className="text-white/90! text-sm">Al enviar este formulario aceptas nuestro{" "}</span>
+              <span className="text-white/90! text-sm">
+                Al enviar este formulario aceptas nuestro{" "}
+              </span>
               <a
-                href=""
+                href="/paginas/aviso-de-privacidad"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline font-medium text-white hover:text-white/80 transition-colors"
@@ -350,6 +334,18 @@ const FormContacto = ({ imagen_footer, contenido, titulo_linea_1 }) => {
           </motion.div>
 
           <AnimatePresence mode="wait">
+            {state?.error && (
+              <motion.p
+                key="general-error-msg"
+                variants={feedbackVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="text-red-200 text-sm font-medium"
+              >
+                {state.error}
+              </motion.p>
+            )}
             {state?.success && (
               <motion.p
                 key={state.timestamp || "success-msg"}

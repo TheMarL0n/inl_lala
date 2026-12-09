@@ -21,8 +21,9 @@ import StoryLine from "@/app/components/StoryLine";
 import TituloDestacado from "@/app/components/TituloDestacado";
 import Skeleton from "@/app/components/Skeleton";
 import { getStrapiMedia } from "@/app/lib/strapi-media";
+import JsonLdScript from "@/app/components/JsonLdScript";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://institutolala.com.mx";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.institutolala.com.mx";
 
 const stripHtmlAndMarkdown = (text = "") =>
   text
@@ -278,10 +279,8 @@ async function DudaContent({ slug }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+
+      <JsonLdScript data={jsonLd} />
 
       <Header menuI_tems={menuItems} socialesI_tems={socialesItems} />
       <PagesSmallJumbotron background={background} />

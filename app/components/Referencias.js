@@ -1,16 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { encabezado_h2 } from "@/app/utils/CSS_clases";
 import { ChevronDown } from "@/app/utils/SVG_Icons";
 import ReactMarkdown from "react-markdown";
 
+const emptySubscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
 const Referencias = ({ contenido }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const isClient = useIsClient();
 
   return (
     <section className="seccion-referencias px-4 py-10 sm:pb-10 ">
@@ -34,7 +40,7 @@ const Referencias = ({ contenido }) => {
           className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0"}`}
         >
           <div className="overflow-hidden text-[#15428C]!">
-            {mounted && contenido ? (
+            {isClient && contenido ? (
               <ReactMarkdown
                 components={{
                   a: ({ node, ref, href, children, ...props }) => (
