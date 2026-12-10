@@ -55,7 +55,7 @@ const CategoriasDudas = ({ dudas, categorias_dudas }) => {
   const catUrl = searchParams.get("cat");
 
   const getCategoriaDesdeUrl = (catParam) => {
-    if (!catParam) return null;
+    if (!catParam || !/^\d+$/.test(catParam.trim())) return null;
     const parsedCat = Number(catParam);
     const existe = categorias_dudas.some((item) => item.id === parsedCat);
     return existe ? parsedCat : null;
@@ -113,8 +113,8 @@ const CategoriasDudas = ({ dudas, categorias_dudas }) => {
               <div className="relative min-h-40 sm:min-h-72 overflow-hidden">
                 <div
                   className={`bg-[#15428C]/70 absolute z-2 h-full w-full object-cover left-0 top-0 duration-400 ${isActive
-                      ? "opacity-0"
-                      : "opacity-100 group-hover:opacity-0"
+                    ? "opacity-0"
+                    : "opacity-100 group-hover:opacity-0"
                     }`}
                 ></div>
                 {item.imagen_principal ? (

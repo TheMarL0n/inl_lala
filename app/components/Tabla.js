@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 
 const Tabla = ({ primera_columna, segunda_columna, contenido }) => {
@@ -18,7 +19,26 @@ const Tabla = ({ primera_columna, segunda_columna, contenido }) => {
                             <div className="py-4 flex flex-col justify-center">
                                 <p className="uppercase text-[#15428C] text-[24px] block sm:hidden pb-2">{primera_columna}</p>
                                 <span className="text-[#15428C]">
-                                    <ReactMarkdown>
+                                    <ReactMarkdown
+                                        components={{
+                                            img: ({ src, alt }) => {
+                                                const containerClasses = "relative w-full h-[250px] block";
+
+                                                return (
+                                                    <span className={containerClasses}>
+                                                        <Image
+                                                            src={src}
+                                                            alt={alt || 'Imagen del artículo'}
+                                                            fill
+                                                            sizes="(max-width: 1024px) 100vw, 500px"
+                                                            className="object-contain object-center"
+                                                            priority={false}
+                                                        />
+                                                    </span>
+                                                );
+                                            }
+                                        }}
+                                    >
                                         {item.contenido_primera_columna}
                                     </ReactMarkdown>
                                 </span>

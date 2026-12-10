@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { BlueButton, parrafo_normal } from "@/app/utils/CSS_clases";
@@ -59,15 +60,35 @@ const itemVariants = {
   },
 };
 
-const CategoriasEtapas = ({ etapas, categorias }) => {
-  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState(() => {
-    if (categorias.length === 0) return null;
+const CategoriasEtapas = ({ etapas = [], categorias = [] }) => {
+  const searchParams = useSearchParams();
+  const catUrl = searchParams.get("cat");
 
-    const categoriasOrdenadas = [...categorias].sort(
-      (a, b) => a.orden - b.orden,
-    );
-    return categoriasOrdenadas[0].id;
-  });
+  const categoriasOrdenadas = [...categorias].sort(
+    (a, b) => (a.orden ?? 0) - (b.orden ?? 0),
+  );
+  const defaultCategoria =
+    categoriasOrdenadas.length > 0 ? categoriasOrdenadas[0].id : null;
+
+  const getCategoriaDesdeUrl = (catParam) => {
+    if (!catParam || !/^\d+$/.test(catParam.trim())) return null;
+    const parsedCat = Number(catParam);
+    const existe = categorias.some((item) => item.id === parsedCat);
+    return existe ? parsedCat : null;
+  };
+
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState(
+    () => getCategoriaDesdeUrl(catUrl) ?? defaultCategoria,
+  );
+  const [prevCatUrl, setPrevCatUrl] = useState(catUrl);
+
+  if (catUrl !== prevCatUrl) {
+    setPrevCatUrl(catUrl);
+    const catDesdeUrl = getCategoriaDesdeUrl(catUrl);
+    if (catDesdeUrl !== null) {
+      setCategoriaSeleccionada(catDesdeUrl);
+    }
+  }
 
   const handleEtapaClick = (id) => {
     setCategoriaSeleccionada(id);
@@ -78,10 +99,8 @@ const CategoriasEtapas = ({ etapas, categorias }) => {
   };
 
   const etapasFiltradas = categoriaSeleccionada
-    ? etapas.filter((etapa) => etapa.categoria.id === categoriaSeleccionada)
+    ? etapas.filter((etapa) => etapa.categoria?.id === categoriaSeleccionada)
     : etapas;
-
-  const categoriasOrdenadas = [...categorias].sort((a, b) => a.orden - b.orden);
 
   return (
     <section id="etapas_at_top" className="pb-20 px-4">

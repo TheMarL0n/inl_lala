@@ -65,11 +65,11 @@ const CategoriasNutricion = ({ nutricion, categorias_nutricion }) => {
   const catUrl = searchParams.get("cat")
 
   const getCategoriaDesdeUrl = (catParam) => {
-    if (!catParam) return null
-    const parsedCat = Number(catParam)
-    const existe = categorias_nutricion.some(item => item.id === parsedCat)
-    return existe ? parsedCat : null
-  }
+    if (!catParam || !/^\d+$/.test(catParam.trim())) return null;
+    const parsedCat = Number(catParam);
+    const existe = categorias_dudas.some((item) => item.id === parsedCat);
+    return existe ? parsedCat : null;
+  };
 
   const defaultCategoria =
     categorias_nutricion.length > 0 ? categorias_nutricion[0].id : null
